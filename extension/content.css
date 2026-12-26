@@ -241,6 +241,10 @@
   flex: 1;
 }
 
+.d2d-modal-layout.no-ads {
+  grid-template-columns: 1fr;
+}
+
 .d2d-ad-rail {
   border-left: 1px solid #e2e8f0;
   background: #f8fafc;

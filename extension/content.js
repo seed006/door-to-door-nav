@@ -744,32 +744,22 @@
     }
 
     const adsCfg = window.D2D_ADS_CONFIG || { enabled: false, railAds: [], inlineAd: null };
-    const railAdsHtml = adsCfg.enabled && Array.isArray(adsCfg.railAds)
+    const hasRailAds =
+      adsCfg.enabled &&
+      Array.isArray(adsCfg.railAds) &&
+      adsCfg.railAds.some((ad) => ad && ad.url);
+    const railAdsHtml = hasRailAds
       ? adsCfg.railAds
-          .map((ad) =>
-            ad.url
-              ? `<a href="${ad.url}" target="_blank" rel="noopener noreferrer sponsored" class="d2d-ad-card d2d-ad-link">
+          .filter((ad) => ad && ad.url)
+          .map(
+            (ad) => `<a href="${ad.url}" target="_blank" rel="noopener noreferrer sponsored" class="d2d-ad-card d2d-ad-link">
                   <div class="d2d-ad-label">${ad.label || 'PR'}</div>
                   <div class="d2d-ad-title">${ad.title}</div>
                   <div class="d2d-ad-desc">${ad.desc}</div>
                 </a>`
-              : `<div class="d2d-ad-card">
-                  <div class="d2d-ad-label">${ad.label || 'PR'}</div>
-                  <div class="d2d-ad-title">${ad.title}</div>
-                  <div class="d2d-ad-desc">${ad.desc}</div>
-                </div>`
           )
           .join('')
-      : `<div class="d2d-ad-card">
-          <div class="d2d-ad-label">PR / 広告枠</div>
-          <div class="d2d-ad-title">引越し見積もり比較</div>
-          <div class="d2d-ad-desc">adsConfig.js にASP URLを設定すると有効化</div>
-        </div>
-        <div class="d2d-ad-card">
-          <div class="d2d-ad-label">PR / 広告枠</div>
-          <div class="d2d-ad-title">光回線・電力まとめ</div>
-          <div class="d2d-ad-desc">adsConfig.js にASP URLを設定すると有効化</div>
-        </div>`;
+      : '';
 
     const modal = document.createElement('div');
     modal.id = 'd2d-stock-modal';
@@ -802,11 +792,13 @@
             <button id="d2d-stock-close" type="button">閉じる</button>
           </div>
         </div>
-        <div class="d2d-modal-layout">
+        <div class="d2d-modal-layout ${hasRailAds ? '' : 'no-ads'}">
           <div class="d2d-modal-body" id="d2d-stock-body"></div>
-          <aside class="d2d-ad-rail" aria-label="スポンサー枠">
-            ${railAdsHtml}
-          </aside>
+          ${
+            hasRailAds
+              ? `<aside class="d2d-ad-rail" aria-label="スポンサー枠">${railAdsHtml}</aside>`
+              : ''
+          }
         </div>
       </div>
     `;
@@ -867,10 +859,8 @@
           const rentLabel = totalYen > 0 ? `${formatTotalMan(totalYen)}(込)` : r.rent || '-';
           const inlineCfg = adsCfg.inlineAd;
           const inlineAd =
-            idx > 0 && idx % 15 === 0
-              ? adsCfg.enabled && inlineCfg?.url
-                ? `<a href="${inlineCfg.url}" target="_blank" rel="noopener noreferrer sponsored" class="d2d-inline-ad d2d-ad-link">[${inlineCfg.label || 'PR'}] ${inlineCfg.text}</a>`
-                : `<div class="d2d-inline-ad">PR枠（引越し見積もり・光回線などのインライン広告スロット）</div>`
+            idx > 0 && idx % 15 === 0 && adsCfg.enabled && inlineCfg?.url
+              ? `<a href="${inlineCfg.url}" target="_blank" rel="noopener noreferrer sponsored" class="d2d-inline-ad d2d-ad-link">[${inlineCfg.label || 'PR'}] ${inlineCfg.text}</a>`
               : '';
           return `
         ${inlineAd}
