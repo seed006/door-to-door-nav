@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Door-to-Door 賃貸ナビ | 駅徒歩のズレを可視化するChrome拡張機能</title>
+    <meta
+      name="description"
+      content="SUUMOの物件一覧・詳細ページに、信号待ち・踏切・坂道・駅構内移動・館内EV込みの実質ドアトゥドア時間を直接表示する無料Chrome拡張機能。"
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --primary: #0f62fe;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 0;
+      }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 16px;
+      }
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-left: 16px;
+      }
+      .hero {
+        padding: 56px 0 40px;
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e0ecff;
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 14px;
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.25;
+      }
+      .lead {
+        max-width: 660px;
+        margin: 0 auto 24px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .cta-btn {
+        display: inline-block;
+        background: var(--primary);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 15px;
+      }
+      .cta-sub {
+        display: block;
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .section {
+        padding: 32px 0;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .steps {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px 26px;
+      }
+      .steps ol {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+      .steps li {
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      .faq-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+      }
+      .faq-item strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+      .faq-item span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 24px 0 40px;
+        margin-top: 24px;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+      footer a {
+        color: var(--muted);
+        margin: 0 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">Door-to-Door 賃貸ナビ</div>
+        <nav>
+          <a href="#features">特徴</a>
+          <a href="#install">使い方</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <span class="badge">無料 Chrome 拡張機能</span>
+        <h1>「駅徒歩◯分」ではなく、<br />本当のドアトゥドア時間で部屋を選ぶ。</h1>
+        <p class="lead">
+          普段通り SUUMO を開くだけで、信号待ち・踏切・坂道・駅構内の深さ・館内EV待ちまで含めた実質所要時間を物件カードに直接表示。ページをまたいだ比較や、AI引越し判定用サマリーのコピーにも対応しています。
+        </p>
+        <a class="cta-btn" href="#install">Chromeに追加する（準備中）</a>
+        <span class="cta-sub">アカウント登録不要・サーバー送信なし・完全無料</span>
+      </section>
+
+      <section id="features" class="section">
+        <div class="grid-3">
+          <div class="card">
+            <h3>SUUMO上に直接埋め込み</h3>
+            <p>
+              別サイトへコピペする手間はゼロ。一覧・詳細ページの各物件に、実質時間と想定レンジ（±分）、内訳バーを自動で表示します。
+            </p>
+          </div>
+          <div class="card">
+            <h3>標高・信号・駅構内を反映</h3>
+            <p>
+              国土地理院の標高APIとOpenStreetMapを活用し、行き・帰りの坂道や信号・踏切待ちを可視化。東京23区＋近郊53路線・535駅の最短ルートを内蔵しています。
+            </p>
+          </div>
+          <div class="card">
+            <h3>ページ横断ストック比較</h3>
+            <p>
+              閲覧した物件をブラウザ内に自動名寄せでストック。管理費・共益費込みの総家賃（5,000円刻み）や実質時間順・コスパ順・お気に入りで比較できます。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="section">
+        <div class="steps">
+          <h2 style="margin:0 0 8px;font-size:18px;">使い方（3ステップ）</h2>
+          <ol>
+            <li>Chrome Web Store から「Door-to-Door 賃貸ナビ」を追加します（公開前でも開発者モードで読み込み可能）。</li>
+            <li>普段通り SUUMO の賃貸一覧ページを開くと、各物件に実質ドアトゥドア時間が自動表示されます。</li>
+            <li>右下の操作バーから「自宅出るまで」「館内EV」「駅構内モード」や「ストック比較」→「AI判定用にコピー」を使って、<strong>今の住み方と比べて本当に引っ越すべきか</strong>を整理できます。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="guide" class="section">
+        <div class="card">
+          <h3>引越し前にチェックしたい3つの固定費・実態</h3>
+          <p>
+            家賃だけでなく、<strong>①実質ドアトゥドア（朝ラッシュの乗換・坂道・館内移動）</strong>、<strong>②管理費・共益費込みの総家賃</strong>、<strong>③引越し費用と光回線・電力/ガスの切替コスト</strong>まで並べてみると、「無理に引っ越さない方が得」なケースもはっきり分かります。
+          </p>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <h2 style="font-size:18px;margin:0 0 12px;">よくある質問</h2>
+        <div class="faq-item">
+          <strong>Q. 個人情報や閲覧履歴はどこかに送信されますか？</strong>
+          <span>いいえ。設定・キャッシュ・ストック一覧はすべてブラウザ内（chrome.storage.local）にのみ保存されます。</span>
+        </div>
+        <div class="faq-item">
+          <strong>Q. なぜ時間に「〜分〜分」と幅があるのですか？</strong>
+          <span>番地非公開（町丁目止まり）による位置誤差や、駅構内の改札・番線・朝ラッシュの混雑差を正直に反映するためです。</span>
+        </div>
+        <div class="faq-item">
+          <strong>Q. 不具合・改善要望はどこに送ればいいですか？</strong>
+          <span><a href="https://github.com/seed006/door-to-door-nav/issues" target="_blank" rel="noreferrer">GitHub Issues</a> からお知らせください。</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a href="privacy.html">プライバシーポリシー</a> |
+        <a href="https://github.com/seed006/door-to-door-nav/issues" target="_blank" rel="noreferrer">お問い合わせ（GitHub Issues）</a>
+        <p style="margin-top:10px;">
+          ※本ツールは各不動産ポータルサイトの非公式補助ツールであり、宅地建物取引業の斡旋・媒介を行うものではありません。
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

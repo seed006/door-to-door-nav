@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Door-to-Door 賃貸ナビ",
+  "version": "0.2.0",
+  "description": "SUUMOの物件一覧・詳細ページに、信号・踏切・坂道・駅構内移動・館内EV待ち込みの実質ドアトゥドア時間を直接表示し、ページ横断で比較できる拡張機能です。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://suumo.jp/*",
+    "https://msearch.gsi.go.jp/*",
+    "https://cyberjapandata2.gsi.go.jp/*",
+    "https://overpass-api.de/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Door-to-Door 設定",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://suumo.jp/chintai/*", "https://suumo.jp/jj/chintai/*"],
+      "js": ["adsConfig.js", "stationGraph.js", "graphRouter.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
