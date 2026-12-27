@@ -3,10 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>535駅 実質ドアトゥドア時間ランキング | Door-to-Door 賃貸ナビ</title>
+    <title>駅ランキング（東京23区＋近郊・計535駅） | Door-to-Door 賃貸ナビ</title>
     <meta
       name="description"
-      content="東京・新宿・渋谷・品川・池袋・大手町・六本木・浜松町など全535駅を目的地に、自宅徒歩・信号待ち・駅構内・乗換・到着後移動まで含めた実質通勤時間で比較。"
+      content="東京23区＋川崎・浦安・川口等の近郊駅（計535駅・52路線）を目的地に、自宅徒歩・信号待ち・駅構内・乗換・到着後移動まで含めた実質通勤時間で比較。"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     />
     <style>
       :root { --bg: #f4f6f9; --surface: #fff; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --primary: #0f62fe; }
@@ -123,6 +127,109 @@
       .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
       .link-btn { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 12px; white-space: nowrap; }
 
+      .view-toggle-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .view-toggle {
+        display: inline-flex;
+        background: #e2e8f0;
+        border-radius: 10px;
+        padding: 3px;
+        gap: 2px;
+      }
+      .toggle-btn {
+        border: 0;
+        background: transparent;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.12s ease, color 0.12s ease;
+      }
+      .toggle-btn.active {
+        background: var(--surface);
+        color: var(--primary);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+      }
+      .view-hint {
+        font-size: 12.5px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .map-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .map-hint-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12.5px;
+        color: #334155;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+      }
+      .map-reset-btn {
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      .map-reset-btn:hover { background: #f1f5f9; }
+      #stationMap {
+        width: 100%;
+        height: 540px;
+        min-height: 380px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        z-index: 1;
+      }
+      .map-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-top: 10px;
+        font-size: 12px;
+        color: #334155;
+      }
+      .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+      .legend-dot {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        border: 1.5px solid #fff;
+        box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
+      }
+      .dest-pin-icon {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: #0f172a;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
+      }
+      .hidden { display: none !important; }
+
       .promo {
         margin-top: 18px;
         background: #eff6ff;
@@ -156,7 +263,7 @@
         <a class="brand" href="index.html">Door-to-Door 賃貸ナビ</a>
         <nav>
           <a href="index.html">トップ</a>
-          <a href="stations.html" class="active">535駅ランキング</a>
+          <a href="stations.html" class="active">駅ランキング</a>
           <a href="simulator.html">損得シミュレーター</a>
           <a href="extension.html">Chrome拡張機能</a>
           <a href="checklist.html">新生活チェック</a>
@@ -165,9 +272,9 @@
     </header>
 
     <main class="wrap">
-      <h1>「どの駅なら本当に近い？」535駅 実質ドアトゥドア比較</h1>
+      <h1>「どの駅なら本当に近い？」東京23区＋近郊 実質ドアトゥドア比較</h1>
       <p class="lead">
-        電車の乗車時間だけでなく、<strong>自宅を出る時間・駅までの徒歩と信号・駅構内の深さ・乗換・到着駅から職場まで</strong>を全部足し合わせた「本当にドアからドアまでかかる時間」で比較します。
+        電車の乗車時間だけでなく、<strong>自宅を出る時間・駅までの徒歩と信号・駅構内の深さ・乗換・到着駅から職場まで</strong>を全部足し合わせた「本当にドアからドアまでかかる時間」で比較します。対象：東京23区＋川崎・浦安・川口・三鷹等の近郊駅（52路線・計535駅）。
       </p>
 
       <div class="howto">
@@ -191,7 +298,7 @@
 
         <div class="controls-grid">
           <label>
-            目的地駅（全535駅検索）
+            目的地駅（東京23区＋近郊 計535駅）
             <input id="destInput" type="text" list="allStations" value="東京" placeholder="例: 渋谷" />
             <datalist id="allStations"></datalist>
           </label>
@@ -237,7 +344,15 @@
         </div>
       </section>
 
-      <div class="table-wrap">
+      <div class="view-toggle-bar">
+        <div class="view-toggle" role="tablist" aria-label="表示切替">
+          <button type="button" class="toggle-btn active" id="viewListBtn" role="tab" aria-selected="true">リスト表示</button>
+          <button type="button" class="toggle-btn" id="viewMapBtn" role="tab" aria-selected="false">地図表示</button>
+        </div>
+        <span id="viewHint" class="view-hint"></span>
+      </div>
+
+      <div class="table-wrap" id="listPanel">
         <table>
           <thead>
             <tr>
@@ -252,6 +367,21 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
+
+      <section class="map-panel hidden" id="mapPanel">
+        <div class="map-hint-bar">
+          <span id="mapPinInfo">地図をクリックして勤務先（目的地）の位置を指定できます</span>
+          <button type="button" class="map-reset-btn hidden" id="mapResetBtn">駅指定に戻す</button>
+        </div>
+        <div id="stationMap"></div>
+        <div class="map-legend">
+          <span><i class="legend-dot" style="background:#059669;"></i>30分以内</span>
+          <span><i class="legend-dot" style="background:#2563eb;"></i>31〜40分</span>
+          <span><i class="legend-dot" style="background:#d97706;"></i>41〜50分</span>
+          <span><i class="legend-dot" style="background:#dc2626;"></i>51分以上</span>
+          <span><i class="legend-dot" style="background:#0f172a;"></i>目的地（勤務先）</span>
+        </div>
+      </section>
 
       <section class="promo">
         <div>
@@ -268,7 +398,7 @@
     <footer>
       <div class="wrap">
         <a href="index.html">トップ</a> |
-        <a href="stations.html">535駅ランキング</a> |
+        <a href="stations.html">駅ランキング</a> |
         <a href="simulator.html">損得シミュレーター</a> |
         <a href="extension.html">Chrome拡張機能</a> |
         <a href="checklist.html">新生活チェック</a> |
@@ -277,11 +407,13 @@
       </div>
     </footer>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="assets/stationGraph.js"></script>
     <script src="assets/graphRouter.js"></script>
     <script>
       const PRESETS = ['東京', '新宿', '渋谷', '品川', '池袋', '大手町', '六本木', '浜松町', '新橋', '秋葉原', '上野', '大崎'];
       const MODE_MULT = { smooth: 0.75, standard: 1.0, crowded: 1.35 };
+      const BAND_COLORS = { green: '#059669', blue: '#2563eb', amber: '#d97706', red: '#dc2626' };
 
       const presetsEl = document.getElementById('presets');
       const datalistEl = document.getElementById('allStations');
@@ -296,10 +428,23 @@
       const tbodyEl = document.getElementById('tbody');
       const countLabelEl = document.getElementById('countLabel');
       const formulaBarEl = document.getElementById('formulaBar');
+      const viewListBtn = document.getElementById('viewListBtn');
+      const viewMapBtn = document.getElementById('viewMapBtn');
+      const viewHintEl = document.getElementById('viewHint');
+      const listPanel = document.getElementById('listPanel');
+      const mapPanel = document.getElementById('mapPanel');
+      const mapPinInfoEl = document.getElementById('mapPinInfo');
+      const mapResetBtn = document.getElementById('mapResetBtn');
 
       let currentDest = '東京';
       let currentStations = [];
       let expandedName = null;
+      let currentView = 'list';
+      let customPin = null; // { lat, lng, nearest: [{ name, walkMin }] }
+
+      let map = null;
+      let markersLayer = null;
+      let destMarker = null;
 
       const frag = document.createDocumentFragment();
       for (const name of window.D2D_GRAPH.names) {
@@ -309,9 +454,36 @@
       }
       datalistEl.appendChild(frag);
 
+      function haversineMeters(lat1, lng1, lat2, lng2) {
+        const R = 6371000;
+        const toRad = (d) => (d * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLng = toRad(lng2 - lng1);
+        const a =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+        return 2 * R * Math.asin(Math.sqrt(a));
+      }
+
+      function walkMinFromDist(meters) {
+        return Math.max(1.5, Math.round(((meters * 1.28) / 80) * 10) / 10);
+      }
+
+      function findNearestStations(lat, lng, k = 3) {
+        const g = window.D2D_GRAPH;
+        const list = [];
+        for (let i = 0; i < g.names.length; i++) {
+          const [sLat, sLng] = g.coords[i];
+          const dist = haversineMeters(lat, lng, sLat, sLng);
+          list.push({ name: g.names[i], lat: sLat, lng: sLng, dist, walkMin: walkMinFromDist(dist) });
+        }
+        list.sort((a, b) => a.dist - b.dist);
+        return list.slice(0, k);
+      }
+
       function renderPresets() {
         presetsEl.innerHTML = PRESETS.map(
-          (name) => `<button type="button" class="pill ${name === currentDest ? 'active' : ''}" data-dest="${name}">${name}</button>`
+          (name) => `<button type="button" class="pill ${!customPin && name === currentDest ? 'active' : ''}" data-dest="${name}">${name}</button>`
         ).join('');
         presetsEl.querySelectorAll('button').forEach((btn) => {
           btn.addEventListener('click', () => setDestination(btn.dataset.dest));
@@ -325,15 +497,72 @@
         return 'red';
       }
 
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
       function setDestination(name) {
         if (!window.D2D_GRAPH.names.includes(name)) return;
+        customPin = null;
         currentDest = name;
         destInput.value = name;
         expandedName = null;
         const built = window.D2D_BUILD_ROUTES(name, `${name}エリア`);
         currentStations = built ? built.stations : [];
+        mapResetBtn.classList.add('hidden');
+        updateMapPinInfo();
         renderPresets();
-        renderTable();
+        renderAll();
+      }
+
+      function setCustomPin(lat, lng) {
+        const nearest = findNearestStations(lat, lng, 3);
+        if (!nearest.length) return;
+        customPin = { lat, lng, nearest };
+        currentDest = nearest[0].name;
+        destInput.value = `${nearest[0].name}付近`;
+        officeTotalEl.value = nearest[0].walkMin.toFixed(1);
+        expandedName = null;
+
+        // 最寄り3駅それぞれのルート結果をマージし、各地点からの最速駅を採用
+        const bestByName = new Map();
+        for (const ns of nearest) {
+          const built = window.D2D_BUILD_ROUTES(ns.name, '指定地点');
+          if (!built) continue;
+          for (const s of built.stations) {
+            const isDirectWalk = s.name === ns.name && s.ride === 0;
+            const effEst = (isDirectWalk ? 0 : s.e2p + s.wait) + s.ride + (isDirectWalk ? 0 : s.xferMin) + ns.walkMin;
+            const prev = bestByName.get(s.name);
+            if (!prev || effEst < prev._effEst) {
+              bestByName.set(s.name, {
+                ...s,
+                arrWalkMin: ns.walkMin,
+                arrStationName: ns.name,
+                _effEst: effEst,
+              });
+            }
+          }
+        }
+        currentStations = Array.from(bestByName.values());
+        mapResetBtn.classList.remove('hidden');
+        updateMapPinInfo();
+        renderPresets();
+        renderAll();
+      }
+
+      function updateMapPinInfo() {
+        if (customPin) {
+          const summary = customPin.nearest
+            .map((n) => `${escapeHtml(n.name)}（徒歩${n.walkMin.toFixed(1)}分）`)
+            .join(' / ');
+          mapPinInfoEl.innerHTML = `指定地点から最寄り: <strong>${summary}</strong>（再クリックで移動）`;
+        } else {
+          mapPinInfoEl.textContent = '地図をクリックして勤務先（目的地）の位置を指定できます';
+        }
       }
 
       function buildBreakdownHtml(r) {
@@ -357,7 +586,7 @@
         `;
       }
 
-      function renderTable() {
+      function computeFilteredRows() {
         const homeExit = Number(homeExitEl.value) || 0;
         const walkMin = Number(walkMinEl.value) || 0;
         const officeTotal = Number(officeTotalEl.value) || 0;
@@ -367,14 +596,24 @@
         const kw = queryEl.value.trim();
 
         const sigDelay = Math.round(walkMin / 3) * (40 / 60);
-        formulaBarEl.innerHTML = `現在の前提：自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ 駅構内（×${modeFactor}）・発車待ち ＋ 電車/乗換 ＋ 到着後・EV <strong>${officeTotal}分</strong>`;
+        const pinEvDelta = customPin && customPin.nearest.length
+          ? Math.max(0, officeTotal - customPin.nearest[0].walkMin)
+          : 0;
 
-        const rows = currentStations
+        if (customPin) {
+          formulaBarEl.innerHTML = `現在の前提（地図指定地点・最寄り3駅統合）：自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ 駅構内（×${modeFactor}）・発車待ち ＋ 電車/乗換 ＋ 最寄り駅徒歩（＋EV補正 ${pinEvDelta.toFixed(1)}分）`;
+        } else {
+          formulaBarEl.innerHTML = `現在の前提：自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ 駅構内（×${modeFactor}）・発車待ち ＋ 電車/乗換 ＋ 到着後・EV <strong>${officeTotal}分</strong>`;
+        }
+
+        return currentStations
           .map((s) => {
-            const isDirectWalk = s.name === currentDest && s.ride === 0;
+            const arrTargetName = s.arrStationName || currentDest;
+            const isDirectWalk = s.name === arrTargetName && s.ride === 0;
             const e2pAdj = isDirectWalk ? 0 : s.e2p * modeFactor;
             const xferAdj = isDirectWalk ? 0 : s.xferMin * (s.xfer > 0 ? modeFactor : 1);
-            const arrOffice = isDirectWalk ? 1.5 + Math.min(4, officeTotal) : officeTotal;
+            const rawArr = customPin && s.arrWalkMin != null ? s.arrWalkMin + pinEvDelta : officeTotal;
+            const arrOffice = isDirectWalk ? (customPin ? rawArr : 1.5 + Math.min(4, rawArr)) : rawArr;
             const total =
               homeExit + walkMin + sigDelay + e2pAdj + (isDirectWalk ? 0 : s.wait) + s.ride + xferAdj + arrOffice;
             return {
@@ -395,13 +634,14 @@
             return true;
           })
           .sort((a, b) => a.total - b.total);
+      }
 
+      function renderTable(rows) {
         // 最初の1件を初期展開して「内訳が見える」ことを直感的に伝える
         if (expandedName === null && rows.length > 0) {
           expandedName = rows[Math.min(2, rows.length - 1)].name;
         }
 
-        countLabelEl.textContent = `${rows.length} / ${currentStations.length}駅 表示`;
         tbodyEl.innerHTML = rows
           .slice(0, 120)
           .map((r) => {
@@ -410,10 +650,10 @@
               ? `<tr class="detail-row"><td colspan="6">${buildBreakdownHtml(r)}</td></tr>`
               : '';
             return `
-              <tr class="data-row" data-name="${r.name}">
+              <tr class="data-row" data-name="${escapeHtml(r.name)}">
                 <td><span class="min-badge ${bandClass(r.total)}">${Math.round(r.total)}分</span></td>
-                <td><strong>${r.name}</strong></td>
-                <td>${r.route}${r.directAlt ? `<span class="alt">直通0回あり: ${r.directAlt.route}（+${r.directAlt.extraMin}分）</span>` : ''}</td>
+                <td><strong>${escapeHtml(r.name)}</strong></td>
+                <td>${escapeHtml(r.route)}${r.directAlt ? `<span class="alt">直通0回あり: ${escapeHtml(r.directAlt.route)}（+${r.directAlt.extraMin}分）</span>` : ''}</td>
                 <td>${r.xfer === 0 ? '直通0回' : `${r.xfer}回`}</td>
                 <td>${r.ride}分</td>
                 <td><a class="link-btn" href="simulator.html?newMin=${Math.round(r.total)}" onclick="event.stopPropagation()">損得試算 →</a></td>
@@ -427,14 +667,124 @@
           tr.addEventListener('click', () => {
             const name = tr.dataset.name;
             expandedName = expandedName === name ? '' : name;
-            renderTable();
+            renderAll();
           });
         });
       }
 
+      function initMap() {
+        if (map) return;
+        const g = window.D2D_GRAPH;
+        const idx = g.names.indexOf(currentDest);
+        const center = idx >= 0 ? g.coords[idx] : [35.68139, 139.7661];
+        map = L.map('stationMap', { zoomControl: true }).setView(center, 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors',
+          maxZoom: 19,
+        }).addTo(map);
+        markersLayer = L.layerGroup().addTo(map);
+        map.on('click', (e) => {
+          setCustomPin(e.latlng.lat, e.latlng.lng);
+        });
+      }
+
+      function renderMap(rows) {
+        if (currentView !== 'map') return;
+        initMap();
+        markersLayer.clearLayers();
+
+        for (const r of rows) {
+          if (r.lat == null || r.lng == null) continue;
+          const band = bandClass(r.total);
+          const color = BAND_COLORS[band];
+          const xferText = r.xfer === 0 ? '直通0回' : `乗換${r.xfer}回`;
+          const altHtml = r.directAlt
+            ? `<div style="font-size:11px;color:#0369a1;margin-top:2px;">直通0回あり: ${escapeHtml(r.directAlt.route)}（+${r.directAlt.extraMin}分）</div>`
+            : '';
+          const marker = L.circleMarker([r.lat, r.lng], {
+            radius: r.total <= 30 ? 7.5 : 6.5,
+            fillColor: color,
+            color: '#fff',
+            weight: 1.5,
+            fillOpacity: 0.9,
+          });
+          marker.bindPopup(`
+            <div style="font-size:13px;line-height:1.5;min-width:190px;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:${color};color:#fff;font-weight:800;font-size:12px;">${Math.round(r.total)}分</span>
+                <strong>${escapeHtml(r.name)}駅</strong>
+              </div>
+              <div style="font-size:12px;color:#334155;">${escapeHtml(r.route)}</div>
+              <div style="font-size:11.5px;color:#64748b;">${xferText} / 乗車${r.ride}分</div>
+              ${altHtml}
+              <div style="margin-top:6px;">
+                <a href="simulator.html?newMin=${Math.round(r.total)}" style="color:#0f62fe;font-weight:700;text-decoration:none;">損得試算 →</a>
+              </div>
+            </div>
+          `);
+          marker.addTo(markersLayer);
+        }
+
+        // 目的地ピン
+        let pinLatLng = null;
+        let pinLabel = '';
+        if (customPin) {
+          pinLatLng = [customPin.lat, customPin.lng];
+          pinLabel = `指定地点（最寄り: ${customPin.nearest[0].name}駅 徒歩${customPin.nearest[0].walkMin.toFixed(1)}分）`;
+        } else {
+          const g = window.D2D_GRAPH;
+          const idx = g.names.indexOf(currentDest);
+          if (idx >= 0) {
+            pinLatLng = g.coords[idx];
+            pinLabel = `目的地: ${currentDest}駅`;
+          }
+        }
+        if (pinLatLng) {
+          const icon = L.divIcon({ className: '', html: '<div class="dest-pin-icon"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+          if (destMarker) {
+            destMarker.setLatLng(pinLatLng).bindTooltip(pinLabel);
+          } else {
+            destMarker = L.marker(pinLatLng, { icon, zIndexOffset: 1000 }).bindTooltip(pinLabel).addTo(map);
+          }
+        }
+      }
+
+      function renderAll() {
+        const rows = computeFilteredRows();
+        countLabelEl.textContent = `${rows.length} / ${currentStations.length}駅 表示`;
+        renderTable(rows);
+        renderMap(rows);
+      }
+
+      function setView(view) {
+        currentView = view;
+        const isMap = view === 'map';
+        viewListBtn.classList.toggle('active', !isMap);
+        viewListBtn.setAttribute('aria-selected', String(!isMap));
+        viewMapBtn.classList.toggle('active', isMap);
+        viewMapBtn.setAttribute('aria-selected', String(isMap));
+        listPanel.classList.toggle('hidden', isMap);
+        mapPanel.classList.toggle('hidden', !isMap);
+        viewHintEl.textContent = isMap ? '地図をクリックして勤務先（目的地）の位置を指定できます' : '';
+        if (isMap) {
+          initMap();
+          requestAnimationFrame(() => {
+            map.invalidateSize();
+            renderAll();
+          });
+        }
+      }
+
+      viewListBtn.addEventListener('click', () => setView('list'));
+      viewMapBtn.addEventListener('click', () => setView('map'));
+      mapResetBtn.addEventListener('click', () => {
+        const fallback = customPin && customPin.nearest.length ? customPin.nearest[0].name : currentDest;
+        setDestination(fallback);
+      });
+
       [destInput].forEach((el) => el.addEventListener('change', () => setDestination(el.value.trim())));
-      [homeExitEl, walkMinEl, officeTotalEl, queryEl].forEach((el) => el.addEventListener('input', renderTable));
-      [stationModeEl, maxMinEl, directOnlyEl].forEach((el) => el.addEventListener('change', renderTable));
+      [homeExitEl, walkMinEl, officeTotalEl, queryEl].forEach((el) => el.addEventListener('input', renderAll));
+      [stationModeEl, maxMinEl, directOnlyEl].forEach((el) => el.addEventListener('change', renderAll));
 
       setDestination(new URLSearchParams(location.search).get('to') || '東京');
     </script>
