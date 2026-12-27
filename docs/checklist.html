@@ -162,6 +162,57 @@
         .d2d-side-ad-card a { color: #0f62fe; text-decoration: none; font-weight: 600; }
         .d2d-side-ad-card a:hover { text-decoration: underline; }
       }
+    
+      /* === Mobile-first responsive fix (no A8 HTML modified) === */
+      html, body { max-width: 100%; overflow-x: hidden; }
+      header .wrap.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+      header nav { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+      header nav a { margin-left: 0 !important; font-size: 12.5px; white-space: nowrap; }
+      .d2d-banner-row, .ad-banner-grid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 300px)) !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+      }
+      .d2d-banner-row > div, .ad-banner-grid > div {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .d2d-banner-row img:not([width="1"]),
+      .ad-banner-grid img:not([width="1"]),
+      .d2d-mobile-banner img:not([width="1"]) {
+        max-width: 100% !important;
+        height: auto !important;
+        border-radius: 6px;
+        display: block;
+        margin: 0 auto;
+      }
+      .d2d-mobile-banner {
+        text-align: center;
+        padding: 6px 0;
+        width: 100%;
+        overflow: hidden;
+      }
+      .ad-text-list { word-break: break-word; overflow-wrap: anywhere; }
+      @media (max-width: 640px) {
+        .wrap { padding: 0 14px !important; width: 100% !important; }
+        .card, .panel, .result-card, .hero-card { padding: 14px !important; }
+        .howto { grid-template-columns: 1fr !important; }
+        .controls-grid { grid-template-columns: 1fr !important; }
+        .sub-controls { gap: 8px !important; }
+        .sub-controls label { font-size: 12px; }
+        .d2d-banner-row, .ad-banner-grid {
+          grid-template-columns: minmax(0, 100%) !important;
+        }
+        .ad-slot { padding: 10px !important; }
+        .ad-text-list { font-size: 12.5px; line-height: 1.65; }
+        #copyAiBtn, #copyUrlBtn { font-size: 12px; padding: 6px 10px; }
+        .preset-row { gap: 5px; }
+        .pill { padding: 4px 10px; font-size: 12px; }
+      }
     </style>
   </head>
   <body>
