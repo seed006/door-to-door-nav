@@ -367,8 +367,12 @@
             <input id="walkMin" type="number" min="1" max="25" value="6" />
           </label>
           <label>
-            到着駅→職場＋EV（分）
-            <input id="officeTotalMin" type="number" min="0" max="25" step="0.5" value="10" />
+            到着駅→職場 徒歩（分）
+            <input id="officeTotalMin" type="number" min="0" max="25" step="0.5" value="7" />
+          </label>
+          <label>
+            館内EV・ゲート（分）
+            <input id="officeLobbyMin" type="number" min="0" max="15" step="0.5" value="3" />
           </label>
           <label>
             駅構内（改札・混雑差）
@@ -496,6 +500,7 @@
       const homeExitEl = document.getElementById('homeExitMin');
       const walkMinEl = document.getElementById('walkMin');
       const officeTotalEl = document.getElementById('officeTotalMin');
+      const officeLobbyEl = document.getElementById('officeLobbyMin');
       const stationModeEl = document.getElementById('stationMode');
       const sortModeEl = document.getElementById('sortMode');
       const terrainFilterEl = document.getElementById('terrainFilter');
@@ -722,7 +727,9 @@
           { label: '駅構内・待ち', val: r.e2pAdj + r.wait, color: '#6366f1' },
           { label: '乗車', val: r.ride, color: '#2563eb' },
           { label: '乗換', val: r.xferAdj, color: '#ec4899' },
-          { label: '到着後・EV', val: r.arrOffice, color: '#059669' },
+          { label: '会社直徒歩', val: r.directWalkToWp || 0, color: '#14b8a6' },
+          { label: '信号(直徒歩)', val: r.directSigToWp || 0, color: '#0d9488' },
+          { label: r.isDirectWalk ? '館内EV・ゲート' : '到着後・EV', val: r.arrOffice, color: '#059669' },
         ].filter((x) => x.val > 0);
         const total = Math.max(r.total, 1);
         const elevHtml = formatElevTag(r.name);
@@ -740,7 +747,8 @@
       function computeFilteredRows() {
         const homeExit = Number(homeExitEl.value) || 0;
         const walkMin = Number(walkMinEl.value) || 0;
-        const officeTotal = Number(officeTotalEl.value) || 0;
+        const officeWalkMin = Number(officeTotalEl.value) || 0;
+        const officeLobbyMin = Number(officeLobbyEl.value) || 0;
         const modeFactor = MODE_MULT[stationModeEl.value] || 1.0;
         const sortMode = sortModeEl.value || 'time';
         const terrainFilter = terrainFilterEl.value || 'all';
@@ -749,37 +757,85 @@
         const kw = queryEl.value.trim();
 
         const sigDelay = Math.round(walkMin / 3) * (40 / 60);
-        const pinEvDelta = customPin && customPin.nearest.length
-          ? Math.max(0, officeTotal - customPin.nearest[0].walkMin)
+        const pinWalkDelta = customPin && customPin.nearest.length
+          ? Math.max(0, officeWalkMin - customPin.nearest[0].walkMin)
           : 0;
         const hasB = Boolean(currentDestB && stationsBMap.size > 0);
+        const g = window.D2D_GRAPH;
+        const idxA = g.names.indexOf(currentDest);
+        const wpCoordsA = customPin
+          ? [customPin.lat, customPin.lng]
+          : (idxA >= 0 ? g.coords[idxA] : null);
+        const idxB = hasB ? g.names.indexOf(currentDestB) : -1;
+        const wpCoordsB = idxB >= 0 ? g.coords[idxB] : null;
 
         const destNote = hasB
           ? `2拠点比較（A: ${escapeHtml(currentDest)}${customPin ? '付近' : ''} / B: ${escapeHtml(currentDestB)}）・`
           : customPin
             ? '地図指定地点・最寄り3駅統合・'
             : '';
-        formulaBarEl.innerHTML = `現在の前提（${destNote}自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ 駅構内（×${modeFactor}）・発車待ち ＋ 電車/乗換 ＋ 到着後・EV <strong>${officeTotal}分</strong>）`;
+        formulaBarEl.innerHTML = `現在の前提（${destNote}自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ ［駅構内（×${modeFactor}）・発車待ち・電車・到着徒歩 ${officeWalkMin}分］または［会社直徒歩］ ＋ 館内EV <strong>${officeLobbyMin}分</strong>）`;
 
-        const calcLeg = (s, targetName, isPinLeg) => {
-          const isDirectWalk = s.name === targetName && s.ride === 0;
-          const e2pAdj = isDirectWalk ? 0 : s.e2p * modeFactor;
-          const xferAdj = isDirectWalk ? 0 : s.xferMin * (s.xfer > 0 ? modeFactor : 1);
-          const rawArr = isPinLeg && s.arrWalkMin != null ? s.arrWalkMin + pinEvDelta : officeTotal;
-          const arrOffice = isDirectWalk ? (isPinLeg ? rawArr : 1.5 + Math.min(4, rawArr)) : rawArr;
-          const total =
-            homeExit + walkMin + sigDelay + e2pAdj + (isDirectWalk ? 0 : s.wait) + s.ride + xferAdj + arrOffice;
+        const evalLeg = (s, targetName, wpCoords, isPinLeg) => {
+          const e2pAdj = s.e2p * modeFactor;
+          const xferAdj = s.xferMin * (s.xfer > 0 ? modeFactor : 1);
+          const arrWalk = isPinLeg && s.arrWalkMin != null ? s.arrWalkMin + pinWalkDelta : officeWalkMin;
+          const arrOffice = arrWalk + officeLobbyMin;
+          const trainTotal =
+            homeExit + walkMin + sigDelay + e2pAdj + s.wait + s.ride + xferAdj + arrOffice;
+
+          if (wpCoords && s.lat != null && s.lng != null) {
+            const directDistM = haversineMeters(s.lat, s.lng, wpCoords[0], wpCoords[1]);
+            const atSameStation = directDistM < 50;
+            const directWalkMin = atSameStation
+              ? 0
+              : Math.round(((directDistM * 1.28) / 80) * 10) / 10;
+            const directSigDelay = atSameStation
+              ? 0
+              : Math.round(directWalkMin / 3) * (40 / 60);
+            const directTotal =
+              homeExit + walkMin + sigDelay + directWalkMin + directSigDelay + officeLobbyMin;
+
+            if ((atSameStation && !isPinLeg) || directTotal <= trainTotal) {
+              const directRoute = atSameStation
+                ? '勤務先最寄駅（出口・方向による差あり）'
+                : `勤務先まで徒歩直行（約${(directDistM / 1000).toFixed(1)}km / ${Math.round(directWalkMin)}分）`;
+              return {
+                isDirectWalk: true,
+                route: directRoute,
+                directAlt: null,
+                xfer: 0,
+                ride: 0,
+                wait: 0,
+                e2pAdj: 0,
+                xferAdj: 0,
+                directWalkToWp: directWalkMin,
+                directSigToWp: directSigDelay,
+                arrOffice: officeLobbyMin,
+                total: Math.round(directTotal * 10) / 10,
+              };
+            }
+          }
+
           return {
+            isDirectWalk: false,
+            route: s.route,
+            directAlt: s.directAlt,
+            xfer: s.xfer,
+            ride: s.ride,
+            wait: s.wait,
             e2pAdj,
             xferAdj,
+            directWalkToWp: 0,
+            directSigToWp: 0,
             arrOffice,
-            total: Math.round(total * 10) / 10,
+            total: Math.round(trainTotal * 10) / 10,
           };
         };
 
         return currentStations
           .map((s) => {
-            const legA = calcLeg(s, s.arrStationName || currentDest, Boolean(customPin));
+            const legA = evalLeg(s, s.arrStationName || currentDest, wpCoordsA, Boolean(customPin));
             let totalB = null;
             let xferB = 0;
             let avgAB = null;
@@ -787,9 +843,9 @@
             if (hasB) {
               const sb = stationsBMap.get(s.name);
               if (sb) {
-                const legB = calcLeg(sb, currentDestB, false);
+                const legB = evalLeg(sb, currentDestB, wpCoordsB, false);
                 totalB = legB.total;
-                xferB = sb.xfer;
+                xferB = legB.xfer;
                 avgAB = Math.round(((legA.total + totalB) / 2) * 10) / 10;
                 maxAB = Math.round(Math.max(legA.total, totalB) * 10) / 10;
               }
@@ -798,15 +854,23 @@
               ? (sortMode === 'maxAB' ? maxAB : avgAB)
               : legA.total;
             const comfortScore = hasB && avgAB != null
-              ? avgAB + (s.xfer + xferB) * 2
-              : legA.total + s.xfer * 4;
+              ? avgAB + (legA.xfer + xferB) * 2
+              : legA.total + legA.xfer * 4;
             return {
               ...s,
+              isDirectWalk: legA.isDirectWalk,
+              route: legA.route,
+              directAlt: legA.directAlt,
+              xfer: legA.xfer,
+              ride: legA.ride,
+              wait: legA.wait,
               homeExit,
               walkMin,
               sigDelay,
               e2pAdj: legA.e2pAdj,
               xferAdj: legA.xferAdj,
+              directWalkToWp: legA.directWalkToWp,
+              directSigToWp: legA.directSigToWp,
               arrOffice: legA.arrOffice,
               total: legA.total,
               totalB,
@@ -1066,7 +1130,7 @@
       destInputB.addEventListener('input', () => {
         if (!destInputB.value.trim() && currentDestB) setDestinationB('');
       });
-      [homeExitEl, walkMinEl, officeTotalEl, queryEl].forEach((el) => el.addEventListener('input', renderAll));
+      [homeExitEl, walkMinEl, officeTotalEl, officeLobbyEl, queryEl].forEach((el) => el.addEventListener('input', renderAll));
       [stationModeEl, sortModeEl, terrainFilterEl, maxMinEl, directOnlyEl].forEach((el) => el.addEventListener('change', renderAll));
 
       const initParams = new URLSearchParams(location.search);
