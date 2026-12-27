@@ -1,0 +1,26 @@
+{
+  "name": "Door-to-Door 賃貸ナビ",
+  "short_name": "D2D賃貸ナビ",
+  "description": "東京23区＋近郊（計535駅・52路線）の駅ランキング・地図比較と家賃×通勤時間の損得シミュレーター",
+  "start_url": "./stations.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f62fe",
+  "background_color": "#f4f6f9",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

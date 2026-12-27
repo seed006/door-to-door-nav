@@ -862,17 +862,23 @@
             idx > 0 && idx % 15 === 0 && adsCfg.enabled && inlineCfg?.url
               ? `<a href="${inlineCfg.url}" target="_blank" rel="noopener noreferrer sponsored" class="d2d-inline-ad d2d-ad-link">[${inlineCfg.label || 'PR'}] ${inlineCfg.text}</a>`
               : '';
+          const roundedMin = Math.round(r.totalMin);
+          const simParams = new URLSearchParams();
+          if (totalYen > 0) simParams.set('newRent', String(Math.round(totalYen)));
+          simParams.set('newMin', String(roundedMin));
+          const simUrl = `https://seed006.github.io/door-to-door-nav/simulator.html?${simParams.toString()}`;
           return `
         ${inlineAd}
         <div class="d2d-stock-row-ext">
           <button type="button" class="d2d-star-btn ${starred ? 'on' : ''}" data-key="${encodeURIComponent(
             r.key
           )}">${starred ? '★' : '☆'}</button>
-          <strong class="d2d-stock-min">${Math.round(r.totalMin)}分</strong>
+          <strong class="d2d-stock-min">${roundedMin}分</strong>
           <span class="d2d-stock-range">${r.minRange}〜${r.maxRange}</span>
           <span class="d2d-stock-rent">${rentLabel}</span>
           <a href="${r.url}" target="_blank" rel="noreferrer" class="d2d-stock-title">${r.title}</a>
           <span class="d2d-stock-sub">${r.stationName} 歩${r.walkMin}分</span>
+          <a href="${simUrl}" target="_blank" rel="noreferrer" class="d2d-sim-link" title="損得シミュレーターで試算">試算</a>
         </div>`;
         })
         .join('');

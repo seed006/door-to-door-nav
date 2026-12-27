@@ -8,6 +8,8 @@
       name="description"
       content="SUUMOの物件一覧・詳細ページに、信号待ち・踏切・坂道・駅構内移動・館内EV込みの実質ドアトゥドア時間を直接表示する無料Chrome拡張機能。"
     />
+    <meta name="theme-color" content="#0f62fe" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <style>
       :root {
         --bg: #f8fafc;
@@ -233,6 +235,27 @@
         </div>
       </section>
 
+      <section id="hubs" class="section">
+        <div class="card">
+          <h3>主要勤務地別の実質ドアトゥドア時間（上位25駅）</h3>
+          <p style="margin-bottom:10px;">
+            よく検索される主要駅について、東京23区＋近郊（計535駅・52路線）から実質時間の短い駅をまとめています。
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a href="to/tokyo.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">東京</a>
+            <a href="to/shinjuku.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">新宿</a>
+            <a href="to/shibuya.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">渋谷</a>
+            <a href="to/shinagawa.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">品川</a>
+            <a href="to/ikebukuro.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">池袋</a>
+            <a href="to/otemachi.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">大手町</a>
+            <a href="to/roppongi.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">六本木</a>
+            <a href="to/hamamatsucho.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">浜松町</a>
+            <a href="to/shimbashi.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">新橋</a>
+            <a href="to/akihabara.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">秋葉原</a>
+          </div>
+        </div>
+      </section>
+
       <section id="faq" class="section">
         <h2 style="font-size:18px;margin:0 0 12px;">よくある質問</h2>
         <div class="faq-item">
@@ -259,5 +282,6 @@
         </p>
       </div>
     </footer>
+    <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
   </body>
 </html>

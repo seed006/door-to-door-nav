@@ -8,6 +8,8 @@
       name="description"
       content="今の部屋と新居候補の家賃・実質ドアトゥドア時間・初期費用・出社日数を比較し、「本当に引っ越すべきか／今の部屋のまま固定費を下げる方が得か」を数字で判定する無料シミュレーター。"
     />
+    <meta name="theme-color" content="#0f62fe" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <style>
       :root {
         --bg: #f4f6f9;
@@ -427,6 +429,7 @@
       });
 
       calc();
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     </script>
   </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seed006.github.io/door-to-door-nav/sitemap.xml

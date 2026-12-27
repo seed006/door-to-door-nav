@@ -334,12 +334,29 @@
 
 .d2d-stock-row-ext {
   display: grid;
-  grid-template-columns: 26px 52px 68px 88px 1fr 120px;
+  grid-template-columns: 26px 52px 68px 88px 1fr 120px 44px;
   gap: 8px;
   align-items: center;
   padding: 6px 0;
   border-bottom: 1px dashed #e2e8f0;
   font-size: 12px;
+}
+
+.d2d-sim-link {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f62fe;
+  text-decoration: none;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  border-radius: 6px;
+  padding: 2px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.d2d-sim-link:hover {
+  background: #dbeafe;
+  border-color: #60a5fa;
 }
 
 .d2d-star-btn {

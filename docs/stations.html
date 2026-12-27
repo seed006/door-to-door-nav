@@ -8,6 +8,8 @@
       name="description"
       content="東京23区＋川崎・浦安・川口等の近郊駅（計535駅・52路線）を目的地に、自宅徒歩・信号待ち・駅構内・乗換・到着後移動まで含めた実質通勤時間で比較。"
     />
+    <meta name="theme-color" content="#0f62fe" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -842,6 +844,7 @@
 
       setDestination(new URLSearchParams(location.search).get('to') || '東京');
       loadOpenData();
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     </script>
   </body>
 </html>
