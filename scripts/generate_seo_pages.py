@@ -243,6 +243,7 @@ def render_page(slug: str, station_name: str, rows: list[dict], all_hubs: list[t
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(desc)}" />
     <meta name="theme-color" content="#0f62fe" />
+    <link rel="manifest" href="../manifest.webmanifest" />
     <link rel="canonical" href="{canonical}" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{html.escape(title)}" />
@@ -357,6 +358,7 @@ def render_page(slug: str, station_name: str, rows: list[dict], all_hubs: list[t
         <a href="../privacy.html">プライバシーポリシー</a>
       </div>
     </footer>
+    <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {{}});</script>
   </body>
 </html>
 """
