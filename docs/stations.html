@@ -3,40 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>東京23区＋近郊 535駅 実質ドアトゥドアランキング | Door-to-Door 賃貸ナビ</title>
+    <title>535駅 実質ドアトゥドア時間ランキング | Door-to-Door 賃貸ナビ</title>
     <meta
       name="description"
-      content="東京・新宿・渋谷・品川・池袋・大手町・六本木・浜松町など全535駅を目的地に設定し、駅構内深さ・乗換待ち込みの実質通勤時間で住むべき駅を比較できる無料ツール。"
+      content="東京・新宿・渋谷・品川・池袋・大手町・六本木・浜松町など全535駅を目的地に、自宅徒歩・信号待ち・駅構内・乗換・到着後移動まで含めた実質通勤時間で比較。"
     />
     <style>
-      :root {
-        --bg: #f4f6f9;
-        --surface: #ffffff;
-        --border: #e2e8f0;
-        --text: #0f172a;
-        --muted: #475569;
-        --primary: #0f62fe;
-      }
+      :root { --bg: #f4f6f9; --surface: #fff; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --primary: #0f62fe; }
       * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-      }
-      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
-      header {
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 0;
-      }
-      .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-      .nav a { color: var(--muted); text-decoration: none; font-size: 13px; margin-left: 14px; }
-      .brand { font-weight: 800; color: var(--text) !important; margin-left: 0 !important; font-size: 15px; }
-      main { padding: 28px 0 48px; }
+      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+      header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 0; }
+      .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+      .brand { font-weight: 800; font-size: 15px; color: var(--text); text-decoration: none; }
+      nav a { color: var(--muted); text-decoration: none; font-size: 13px; margin-left: 14px; font-weight: 500; }
+      nav a.active { color: var(--primary); font-weight: 700; }
+      main { padding: 26px 0 48px; }
       h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); }
-      .lead { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+      .lead { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+      .howto {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .howto-step {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 12.5px;
+      }
+      .howto-step strong { color: var(--primary); display: block; margin-bottom: 2px; font-size: 11px; }
+
       .panel {
         background: var(--surface);
         border: 1px solid var(--border);
@@ -44,6 +44,7 @@
         padding: 16px;
         margin-bottom: 14px;
       }
+      .panel-title { font-size: 12px; font-weight: 700; color: #334155; margin: 0 0 8px; }
       .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
       .pill {
         border: 1px solid var(--border);
@@ -56,26 +57,57 @@
         cursor: pointer;
       }
       .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-      .filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; }
+      .controls-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 10px 14px;
+        font-size: 12px;
+        color: #334155;
+      }
+      .controls-grid label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
       input[type='text'], input[type='number'], select {
-        padding: 6px 10px;
+        padding: 7px 9px;
         border: 1px solid #cbd5e1;
         border-radius: 8px;
         font-size: 13px;
         background: #fff;
+        font-weight: 400;
       }
+      .sub-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border);
+        font-size: 12.5px;
+      }
+      .formula-bar {
+        margin-top: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
       .table-wrap {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 12px;
         overflow-x: auto;
       }
-      table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
-      th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #f1f5f9; }
-      th { background: #f8fafc; font-size: 11px; color: var(--muted); font-weight: 700; position: sticky; top: 0; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+      th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+      th { background: #f8fafc; font-size: 11px; color: var(--muted); font-weight: 700; }
+      tr.data-row { cursor: pointer; transition: background 0.12s ease; }
+      tr.data-row:hover { background: #f8fafc; }
+      tr.detail-row td { background: #f8fafc; padding: 10px 14px; }
       .min-badge {
         display: inline-block;
-        padding: 2px 8px;
+        padding: 3px 9px;
         border-radius: 999px;
         font-weight: 800;
         font-size: 13px;
@@ -85,10 +117,14 @@
       .blue { background: #2563eb; }
       .amber { background: #d97706; }
       .red { background: #dc2626; }
-      .alt { font-size: 11px; color: #0369a1; display: block; }
-      .sim-link { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 12px; white-space: nowrap; }
+      .alt { font-size: 11px; color: #0369a1; display: block; margin-top: 2px; }
+      .breakdown-bar { display: flex; width: 100%; height: 10px; border-radius: 999px; overflow: hidden; background: #e2e8f0; margin-bottom: 6px; }
+      .breakdown-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #334155; }
+      .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+      .link-btn { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 12px; white-space: nowrap; }
+
       .promo {
-        margin-top: 16px;
+        margin-top: 18px;
         background: #eff6ff;
         border: 1px solid #bfdbfe;
         border-radius: 12px;
@@ -99,22 +135,18 @@
         align-items: center;
         gap: 12px;
       }
+      .promo-btns { display: flex; flex-wrap: wrap; gap: 8px; }
       .promo a {
-        background: var(--primary);
-        color: #fff;
         text-decoration: none;
-        padding: 9px 16px;
+        padding: 9px 15px;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 700;
       }
-      footer {
-        border-top: 1px solid var(--border);
-        padding: 20px 0 36px;
-        font-size: 12px;
-        color: var(--muted);
-        text-align: center;
-      }
+      .promo a.primary { background: var(--primary); color: #fff; }
+      .promo a.secondary { background: #fff; color: var(--primary); border: 1px solid #93c5fd; }
+
+      footer { border-top: 1px solid var(--border); padding: 20px 0 36px; font-size: 12px; color: var(--muted); text-align: center; }
       footer a { color: var(--muted); margin: 0 8px; }
     </style>
   </head>
@@ -124,28 +156,71 @@
         <a class="brand" href="index.html">Door-to-Door 賃貸ナビ</a>
         <nav>
           <a href="index.html">トップ</a>
+          <a href="stations.html" class="active">535駅ランキング</a>
           <a href="simulator.html">損得シミュレーター</a>
+          <a href="extension.html">Chrome拡張機能</a>
           <a href="checklist.html">新生活チェック</a>
-          <a href="privacy.html">プライバシーポリシー</a>
         </nav>
       </div>
     </header>
 
     <main class="wrap">
-      <h1>東京23区＋近郊 535駅 実質ドアトゥドアランキング</h1>
+      <h1>「どの駅なら本当に近い？」535駅 実質ドアトゥドア比較</h1>
       <p class="lead">
-        目的地駅を選ぶと、535駅から<strong>自宅徒歩・信号待ち・駅構内深さ・乗換・到着後移動</strong>まで含めた実質通勤時間順に一覧比較できます（朝通勤モデル）。
+        電車の乗車時間だけでなく、<strong>自宅を出る時間・駅までの徒歩と信号・駅構内の深さ・乗換・到着駅から職場まで</strong>を全部足し合わせた「本当にドアからドアまでかかる時間」で比較します。
       </p>
 
+      <div class="howto">
+        <div class="howto-step">
+          <strong>STEP 1</strong>
+          勤務先（目的地）の駅を選ぶ
+        </div>
+        <div class="howto-step">
+          <strong>STEP 2</strong>
+          自宅徒歩・館内EV・混雑条件を調整する
+        </div>
+        <div class="howto-step">
+          <strong>STEP 3</strong>
+          行をクリックして<strong>内訳バー</strong>を確認＆損得試算へ
+        </div>
+      </div>
+
       <section class="panel">
+        <div class="panel-title">① 勤務先（目的地）の駅を選ぶ</div>
         <div class="preset-row" id="presets"></div>
-        <div class="filter-row">
-          <label>目的地: <input id="destInput" type="text" list="allStations" value="東京" style="width:120px;" /></label>
-          <datalist id="allStations"></datalist>
-          <label>自宅→駅 公称徒歩: <input id="walkMin" type="number" min="1" max="20" value="6" style="width:62px;" /> 分</label>
+
+        <div class="controls-grid">
+          <label>
+            目的地駅（全535駅検索）
+            <input id="destInput" type="text" list="allStations" value="東京" placeholder="例: 渋谷" />
+            <datalist id="allStations"></datalist>
+          </label>
+          <label>
+            自宅の玄関〜外（EV等・分）
+            <input id="homeExitMin" type="number" min="0" max="15" step="0.5" value="2" />
+          </label>
+          <label>
+            自宅→最寄駅 公称徒歩（分）
+            <input id="walkMin" type="number" min="1" max="25" value="6" />
+          </label>
+          <label>
+            到着駅→職場＋EV（分）
+            <input id="officeTotalMin" type="number" min="0" max="25" step="0.5" value="10" />
+          </label>
+          <label>
+            駅構内（改札・混雑差）
+            <select id="stationMode">
+              <option value="smooth">スムーズ（近い改札）</option>
+              <option value="standard" selected>標準</option>
+              <option value="crowded">混雑（遠い改札・朝）</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sub-controls">
           <label>上限:
             <select id="maxMin">
-              <option value="0">すべて</option>
+              <option value="0">すべて表示</option>
               <option value="30">30分以内</option>
               <option value="40" selected>40分以内</option>
               <option value="50">50分以内</option>
@@ -153,8 +228,12 @@
             </select>
           </label>
           <label><input id="directOnly" type="checkbox" /> 乗換なし（直通0回）のみ</label>
-          <input id="query" type="text" placeholder="駅名で絞込" style="width:130px;" />
-          <span id="countLabel" style="margin-left:auto;font-size:12px;color:#64748b;"></span>
+          <input id="query" type="text" placeholder="住む候補の駅名で絞込" style="width:170px;" />
+          <span id="countLabel" style="margin-left:auto;font-size:12px;color:#64748b;font-weight:600;"></span>
+        </div>
+
+        <div class="formula-bar" id="formulaBar">
+          計算式：自宅出る時間 ＋ 駅徒歩 ＋ 信号待ち推定 ＋ 駅構内・発車待ち ＋ 乗車・乗換 ＋ 到着後移動・館内EV（行をクリックすると各駅の内訳が開きます）
         </div>
       </section>
 
@@ -164,11 +243,10 @@
             <tr>
               <th>実質時間</th>
               <th>駅名</th>
-              <th>ルート</th>
+              <th>ルート（クリックで内訳表示）</th>
               <th>乗換</th>
               <th>乗車</th>
-              <th>駅深さ</th>
-              <th>試算</th>
+              <th>次のアクション</th>
             </tr>
           </thead>
           <tbody id="tbody"></tbody>
@@ -177,17 +255,22 @@
 
       <section class="promo">
         <div>
-          <strong>実際に物件ページでドアトゥドアを測りたい場合</strong><br />
-          <span style="font-size:13px;color:#334155;">無料のChrome拡張機能を入れると、SUUMOの一覧・詳細ページにそのまま表示されます。</span>
+          <strong>気になる駅が決まったら、SUUMOの物件ごとに実測チェック</strong><br />
+          <span style="font-size:13px;color:#334155;">無料のChrome拡張機能を入れると、信号・踏切・国土地理院の標高（坂道）まで自動反映して比較できます。</span>
         </div>
-        <a href="checklist.html">新生活チェック・ツールを見る →</a>
+        <div class="promo-btns">
+          <a class="primary" href="extension.html">Chrome拡張機能を見る →</a>
+          <a class="secondary" href="simulator.html">引っ越し損得を試算</a>
+        </div>
       </section>
     </main>
 
     <footer>
       <div class="wrap">
         <a href="index.html">トップ</a> |
+        <a href="stations.html">535駅ランキング</a> |
         <a href="simulator.html">損得シミュレーター</a> |
+        <a href="extension.html">Chrome拡張機能</a> |
         <a href="checklist.html">新生活チェック</a> |
         <a href="privacy.html">プライバシーポリシー</a> |
         <a href="https://github.com/seed006/door-to-door-nav/issues" target="_blank" rel="noreferrer">お問い合わせ</a>
@@ -198,20 +281,26 @@
     <script src="assets/graphRouter.js"></script>
     <script>
       const PRESETS = ['東京', '新宿', '渋谷', '品川', '池袋', '大手町', '六本木', '浜松町', '新橋', '秋葉原', '上野', '大崎'];
+      const MODE_MULT = { smooth: 0.75, standard: 1.0, crowded: 1.35 };
+
       const presetsEl = document.getElementById('presets');
       const datalistEl = document.getElementById('allStations');
       const destInput = document.getElementById('destInput');
+      const homeExitEl = document.getElementById('homeExitMin');
       const walkMinEl = document.getElementById('walkMin');
+      const officeTotalEl = document.getElementById('officeTotalMin');
+      const stationModeEl = document.getElementById('stationMode');
       const maxMinEl = document.getElementById('maxMin');
       const directOnlyEl = document.getElementById('directOnly');
       const queryEl = document.getElementById('query');
       const tbodyEl = document.getElementById('tbody');
       const countLabelEl = document.getElementById('countLabel');
+      const formulaBarEl = document.getElementById('formulaBar');
 
       let currentDest = '東京';
       let currentStations = [];
+      let expandedName = null;
 
-      // datalist に全535駅登録
       const frag = document.createDocumentFragment();
       for (const name of window.D2D_GRAPH.names) {
         const o = document.createElement('option');
@@ -225,9 +314,7 @@
           (name) => `<button type="button" class="pill ${name === currentDest ? 'active' : ''}" data-dest="${name}">${name}</button>`
         ).join('');
         presetsEl.querySelectorAll('button').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            setDestination(btn.dataset.dest);
-          });
+          btn.addEventListener('click', () => setDestination(btn.dataset.dest));
         });
       }
 
@@ -242,29 +329,64 @@
         if (!window.D2D_GRAPH.names.includes(name)) return;
         currentDest = name;
         destInput.value = name;
+        expandedName = null;
         const built = window.D2D_BUILD_ROUTES(name, `${name}エリア`);
         currentStations = built ? built.stations : [];
         renderPresets();
         renderTable();
       }
 
+      function buildBreakdownHtml(r) {
+        const segs = [
+          { label: '自宅出る', val: r.homeExit, color: '#94a3b8' },
+          { label: '駅徒歩', val: r.walkMin, color: '#f59e0b' },
+          { label: '信号待ち推定', val: r.sigDelay, color: '#fb923c' },
+          { label: '駅構内・待ち', val: r.e2pAdj + r.wait, color: '#6366f1' },
+          { label: '乗車', val: r.ride, color: '#2563eb' },
+          { label: '乗換', val: r.xferAdj, color: '#ec4899' },
+          { label: '到着後・EV', val: r.arrOffice, color: '#059669' },
+        ].filter((x) => x.val > 0);
+        const total = Math.max(r.total, 1);
+        return `
+          <div class="breakdown-bar">
+            ${segs.map((s) => `<div style="width:${(s.val / total) * 100}%;background:${s.color};height:100%;"></div>`).join('')}
+          </div>
+          <div class="breakdown-legend">
+            ${segs.map((s) => `<span><span class="dot" style="background:${s.color};"></span>${s.label} <strong>${s.val.toFixed(1)}分</strong></span>`).join('')}
+          </div>
+        `;
+      }
+
       function renderTable() {
-        const walkMin = Number(walkMinEl.value) || 6;
+        const homeExit = Number(homeExitEl.value) || 0;
+        const walkMin = Number(walkMinEl.value) || 0;
+        const officeTotal = Number(officeTotalEl.value) || 0;
+        const modeFactor = MODE_MULT[stationModeEl.value] || 1.0;
         const maxMin = Number(maxMinEl.value) || 0;
         const directOnly = directOnlyEl.checked;
         const kw = queryEl.value.trim();
 
-        const homeExit = 2.0;
         const sigDelay = Math.round(walkMin / 3) * (40 / 60);
-        const officeAndArr = 7.0 + 3.0; // 到着駅→職場＋館内EV
+        formulaBarEl.innerHTML = `現在の前提：自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ 駅構内（×${modeFactor}）・発車待ち ＋ 電車/乗換 ＋ 到着後・EV <strong>${officeTotal}分</strong>`;
 
         const rows = currentStations
           .map((s) => {
             const isDirectWalk = s.name === currentDest && s.ride === 0;
-            const total = isDirectWalk
-              ? homeExit + walkMin + sigDelay + 1.5 + 3.0
-              : homeExit + walkMin + sigDelay + s.e2p + s.wait + s.ride + s.xferMin + officeAndArr;
-            return { ...s, total: Math.round(total * 10) / 10 };
+            const e2pAdj = isDirectWalk ? 0 : s.e2p * modeFactor;
+            const xferAdj = isDirectWalk ? 0 : s.xferMin * (s.xfer > 0 ? modeFactor : 1);
+            const arrOffice = isDirectWalk ? 1.5 + Math.min(4, officeTotal) : officeTotal;
+            const total =
+              homeExit + walkMin + sigDelay + e2pAdj + (isDirectWalk ? 0 : s.wait) + s.ride + xferAdj + arrOffice;
+            return {
+              ...s,
+              homeExit,
+              walkMin,
+              sigDelay,
+              e2pAdj,
+              xferAdj,
+              arrOffice,
+              total: Math.round(total * 10) / 10,
+            };
           })
           .filter((r) => {
             if (maxMin > 0 && r.total > maxMin) return false;
@@ -274,29 +396,45 @@
           })
           .sort((a, b) => a.total - b.total);
 
-        countLabelEl.textContent = `${rows.length} / ${currentStations.length}駅`;
+        // 最初の1件を初期展開して「内訳が見える」ことを直感的に伝える
+        if (expandedName === null && rows.length > 0) {
+          expandedName = rows[Math.min(2, rows.length - 1)].name;
+        }
+
+        countLabelEl.textContent = `${rows.length} / ${currentStations.length}駅 表示`;
         tbodyEl.innerHTML = rows
           .slice(0, 120)
-          .map(
-            (r) => `
-          <tr>
-            <td><span class="min-badge ${bandClass(r.total)}">${Math.round(r.total)}分</span></td>
-            <td><strong>${r.name}</strong></td>
-            <td>${r.route}${r.directAlt ? `<span class="alt">直通0回あり: ${r.directAlt.route}（+${r.directAlt.extraMin}分）</span>` : ''}</td>
-            <td>${r.xfer === 0 ? '直通0回' : `${r.xfer}回`}</td>
-            <td>${r.ride}分</td>
-            <td>${r.e2p}分</td>
-            <td><a class="sim-link" href="simulator.html?newMin=${Math.round(r.total)}">損得試算 →</a></td>
-          </tr>`
-          )
+          .map((r) => {
+            const isOpen = expandedName === r.name;
+            const detail = isOpen
+              ? `<tr class="detail-row"><td colspan="6">${buildBreakdownHtml(r)}</td></tr>`
+              : '';
+            return `
+              <tr class="data-row" data-name="${r.name}">
+                <td><span class="min-badge ${bandClass(r.total)}">${Math.round(r.total)}分</span></td>
+                <td><strong>${r.name}</strong></td>
+                <td>${r.route}${r.directAlt ? `<span class="alt">直通0回あり: ${r.directAlt.route}（+${r.directAlt.extraMin}分）</span>` : ''}</td>
+                <td>${r.xfer === 0 ? '直通0回' : `${r.xfer}回`}</td>
+                <td>${r.ride}分</td>
+                <td><a class="link-btn" href="simulator.html?newMin=${Math.round(r.total)}" onclick="event.stopPropagation()">損得試算 →</a></td>
+              </tr>
+              ${detail}
+            `;
+          })
           .join('');
+
+        tbodyEl.querySelectorAll('tr.data-row').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            const name = tr.dataset.name;
+            expandedName = expandedName === name ? '' : name;
+            renderTable();
+          });
+        });
       }
 
-      destInput.addEventListener('change', () => setDestination(destInput.value.trim()));
-      walkMinEl.addEventListener('input', renderTable);
-      maxMinEl.addEventListener('change', renderTable);
-      directOnlyEl.addEventListener('change', renderTable);
-      queryEl.addEventListener('input', renderTable);
+      [destInput].forEach((el) => el.addEventListener('change', () => setDestination(el.value.trim())));
+      [homeExitEl, walkMinEl, officeTotalEl, queryEl].forEach((el) => el.addEventListener('input', renderTable));
+      [stationModeEl, maxMinEl, directOnlyEl].forEach((el) => el.addEventListener('change', renderTable));
 
       setDestination(new URLSearchParams(location.search).get('to') || '東京');
     </script>

@@ -177,8 +177,9 @@
         <nav>
           <a href="index.html">トップ</a>
           <a href="stations.html">535駅ランキング</a>
+          <a href="simulator.html" style="color:#0f62fe;font-weight:700;">損得シミュレーター</a>
+          <a href="extension.html">Chrome拡張機能</a>
           <a href="checklist.html">新生活チェック</a>
-          <a href="privacy.html">プライバシーポリシー</a>
         </nav>
       </div>
     </header>
@@ -187,7 +188,14 @@
       <h1>引っ越し損得シミュレーター</h1>
       <p class="lead">
         家賃だけでなく「実質ドアトゥドア時間・初期費用・出社日数」まで含めて、<strong>今の部屋から本当に引っ越すべきか</strong>を数字でチェックできます。
+        <a href="stations.html" style="color:#0f62fe;font-weight:600;text-decoration:none;">→ 新居の通勤時間を535駅ランキングで調べる</a>
       </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button type="button" class="copy-btn" style="margin:0;" id="presetNear">例1: 都心近くへ（+1万円 / 時短14分）</button>
+        <button type="button" class="copy-btn" style="margin:0;" id="presetSuburb">例2: 少し郊外へ（-2万円 / +12分）</button>
+        <button type="button" class="copy-btn" style="margin:0;" id="presetRemote">例3: 在宅多め（週1出社）</button>
+      </div>
 
       <div class="grid">
         <section class="card">
@@ -391,6 +399,31 @@
         } catch {
           window.prompt('コピーしてAIに貼ってください', lastSummaryText);
         }
+      });
+
+      document.getElementById('presetNear').addEventListener('click', () => {
+        document.getElementById('curRent').value = 115000;
+        document.getElementById('curMin').value = 44;
+        document.getElementById('newRent').value = 125000;
+        document.getElementById('newMin').value = 30;
+        document.getElementById('officeDays').value = 4;
+        calc();
+      });
+      document.getElementById('presetSuburb').addEventListener('click', () => {
+        document.getElementById('curRent').value = 130000;
+        document.getElementById('curMin').value = 28;
+        document.getElementById('newRent').value = 110000;
+        document.getElementById('newMin').value = 40;
+        document.getElementById('officeDays').value = 2;
+        calc();
+      });
+      document.getElementById('presetRemote').addEventListener('click', () => {
+        document.getElementById('curRent').value = 115000;
+        document.getElementById('curMin').value = 44;
+        document.getElementById('newRent').value = 128000;
+        document.getElementById('newMin').value = 28;
+        document.getElementById('officeDays').value = 1;
+        calc();
       });
 
       calc();
