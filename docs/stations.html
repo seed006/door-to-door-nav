@@ -228,6 +228,20 @@
         border: 3px solid #fff;
         box-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
       }
+      .elev-tag {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+      .elev-tag.elev-low { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+      .elev-tag.elev-high { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
       .hidden { display: none !important; }
 
       .promo {
@@ -441,6 +455,7 @@
       let expandedName = null;
       let currentView = 'list';
       let customPin = null; // { lat, lng, nearest: [{ name, walkMin }] }
+      let openDataStations = {};
 
       let map = null;
       let markersLayer = null;
@@ -505,6 +520,37 @@
           .replace(/"/g, '&quot;');
       }
 
+      function formatElevTag(name) {
+        const d = openDataStations && openDataStations[name];
+        if (!d || typeof d.elevM !== 'number' || !Number.isFinite(d.elevM)) return '';
+        const terrain = d.terrain || '';
+        let cls = '';
+        let label = `標高${d.elevM.toFixed(1)}m`;
+        if (terrain === '低地') {
+          cls = 'elev-low';
+          label = `低地 ${d.elevM.toFixed(1)}m`;
+        } else if (terrain === '高台') {
+          cls = 'elev-high';
+          label = `高台 ${d.elevM.toFixed(1)}m`;
+        }
+        const title = d.elevSrc ? `出典: ${d.elevSrc}` : '標高データ';
+        return `<span class="elev-tag ${cls}" title="${escapeHtml(title)}">${escapeHtml(label)}</span>`;
+      }
+
+      async function loadOpenData() {
+        try {
+          const res = await fetch('assets/stationOpenData.json', { cache: 'no-cache' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.stations && typeof data.stations === 'object') {
+            openDataStations = data.stations;
+            renderAll();
+          }
+        } catch {
+          // オープンデータが未取得・オフラインでも通常動作を継続
+        }
+      }
+
       function setDestination(name) {
         if (!window.D2D_GRAPH.names.includes(name)) return;
         customPin = null;
@@ -517,6 +563,12 @@
         updateMapPinInfo();
         renderPresets();
         renderAll();
+        if (currentView === 'map' && map) {
+          const idx = window.D2D_GRAPH.names.indexOf(name);
+          if (idx >= 0) {
+            map.setView(window.D2D_GRAPH.coords[idx], map.getZoom(), { animate: true });
+          }
+        }
       }
 
       function setCustomPin(lat, lng) {
@@ -576,12 +628,14 @@
           { label: '到着後・EV', val: r.arrOffice, color: '#059669' },
         ].filter((x) => x.val > 0);
         const total = Math.max(r.total, 1);
+        const elevHtml = formatElevTag(r.name);
         return `
           <div class="breakdown-bar">
             ${segs.map((s) => `<div style="width:${(s.val / total) * 100}%;background:${s.color};height:100%;"></div>`).join('')}
           </div>
           <div class="breakdown-legend">
             ${segs.map((s) => `<span><span class="dot" style="background:${s.color};"></span>${s.label} <strong>${s.val.toFixed(1)}分</strong></span>`).join('')}
+            ${elevHtml ? `<span>${elevHtml}</span>` : ''}
           </div>
         `;
       }
@@ -710,9 +764,9 @@
           });
           marker.bindPopup(`
             <div style="font-size:13px;line-height:1.5;min-width:190px;">
-              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-bottom:4px;">
                 <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:${color};color:#fff;font-weight:800;font-size:12px;">${Math.round(r.total)}分</span>
-                <strong>${escapeHtml(r.name)}駅</strong>
+                <strong>${escapeHtml(r.name)}駅</strong>${formatElevTag(r.name)}
               </div>
               <div style="font-size:12px;color:#334155;">${escapeHtml(r.route)}</div>
               <div style="font-size:11.5px;color:#64748b;">${xferText} / 乗車${r.ride}分</div>
@@ -787,6 +841,7 @@
       [stationModeEl, maxMinEl, directOnlyEl].forEach((el) => el.addEventListener('change', renderAll));
 
       setDestination(new URLSearchParams(location.search).get('to') || '東京');
+      loadOpenData();
     </script>
   </body>
 </html>

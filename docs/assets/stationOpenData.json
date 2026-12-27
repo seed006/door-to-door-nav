@@ -1,0 +1,83 @@
+{
+  "updatedAt": "2026-12-27T02:33:25Z",
+  "sources": [
+    "国土地理院 標高API (https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php)"
+  ],
+  "stations": {
+    "品川": {
+      "elevM": 3.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "大崎": {
+      "elevM": 3.7,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "五反田": {
+      "elevM": 3.7,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "目黒": {
+      "elevM": 28.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "恵比寿": {
+      "elevM": 20.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "渋谷": {
+      "elevM": 15.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "原宿": {
+      "elevM": 28.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "代々木": {
+      "elevM": 35.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "新宿": {
+      "elevM": 37.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "新大久保": {
+      "elevM": 34.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "高田馬場": {
+      "elevM": 22.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "目白": {
+      "elevM": 24.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "池袋": {
+      "elevM": 32.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "大塚": {
+      "elevM": 18.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "巣鴨": {
+      "elevM": 20.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    }
+  }
+}
