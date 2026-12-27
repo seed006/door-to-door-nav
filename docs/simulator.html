@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>引っ越し損得シミュレーター | Door-to-Door 賃貸ナビ</title>
+    <meta
+      name="description"
+      content="今の部屋と新居候補の家賃・実質ドアトゥドア時間・初期費用・出社日数を比較し、「本当に引っ越すべきか／今の部屋のまま固定費を下げる方が得か」を数字で判定する無料シミュレーター。"
+    />
+    <style>
+      :root {
+        --bg: #f4f6f9;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --primary: #0f62fe;
+        --green: #059669;
+        --amber: #d97706;
+        --red: #dc2626;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 13px;
+        margin-left: 14px;
+      }
+      .brand { font-weight: 800; color: var(--text) !important; margin-left: 0 !important; font-size: 15px; }
+      main { padding: 28px 0 48px; }
+      h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); }
+      .lead { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .card h2 { margin: 0 0 12px; font-size: 15px; }
+      label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #334155;
+        margin-bottom: 10px;
+      }
+      input[type='number'] {
+        width: 110px;
+        padding: 6px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14px;
+        text-align: right;
+      }
+      .result-card {
+        margin-top: 16px;
+        background: var(--surface);
+        border: 2px solid var(--primary);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .verdict-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        background: var(--primary);
+        margin-bottom: 6px;
+      }
+      .verdict-title { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
+      .verdict-desc { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px;
+      }
+      .kpi {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+      }
+      .kpi-label { font-size: 11px; color: var(--muted); }
+      .kpi-val { font-size: 21px; font-weight: 800; margin-top: 2px; }
+      .kpi-sub { font-size: 11px; color: var(--muted); }
+      .action-box {
+        margin-top: 18px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      .pr-tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        background: #e2e8f0;
+        color: #475569;
+        padding: 1px 6px;
+        border-radius: 4px;
+        margin-right: 6px;
+      }
+      .action-list {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        font-size: 13px;
+        color: #334155;
+      }
+      .action-list li { margin-bottom: 6px; }
+      .action-link {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 9px 16px;
+        border-radius: 8px;
+        background: var(--primary);
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .copy-btn {
+        margin-top: 10px;
+        margin-left: 8px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        color: #0f172a;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 20px 0 36px;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+      footer a { color: var(--muted); margin: 0 8px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="index.html">Door-to-Door 賃貸ナビ</a>
+        <nav>
+          <a href="index.html">トップ</a>
+          <a href="stations.html">535駅ランキング</a>
+          <a href="checklist.html">新生活チェック</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h1>引っ越し損得シミュレーター</h1>
+      <p class="lead">
+        家賃だけでなく「実質ドアトゥドア時間・初期費用・出社日数」まで含めて、<strong>今の部屋から本当に引っ越すべきか</strong>を数字でチェックできます。
+      </p>
+
+      <div class="grid">
+        <section class="card">
+          <h2>今の部屋</h2>
+          <label>総家賃・管理費込（円/月）<input id="curRent" type="number" step="1000" value="115000" /></label>
+          <label>実質ドアトゥドア片道（分）<input id="curMin" type="number" step="1" value="44" /></label>
+          <label>更新料（2年ごと・円）<input id="curRenewal" type="number" step="1000" value="110000" /></label>
+        </section>
+
+        <section class="card">
+          <h2>新居の候補</h2>
+          <label>総家賃・管理費込（円/月）<input id="newRent" type="number" step="1000" value="125000" /></label>
+          <label>実質ドアトゥドア片道（分）<input id="newMin" type="number" step="1" value="30" /></label>
+          <label>初期費用＋引越代（円）<input id="moveCost" type="number" step="10000" value="480000" /></label>
+        </section>
+
+        <section class="card">
+          <h2>あなたの前提</h2>
+          <label>週の出社日数（日）<input id="officeDays" type="number" min="0" max="6" step="1" value="3" /></label>
+          <label>住む予定年数（年）<input id="stayYears" type="number" min="1" max="10" step="0.5" value="2" /></label>
+          <label>自分の時給換算（円/時）<input id="hourlyValue" type="number" step="100" value="2000" /></label>
+        </section>
+      </div>
+
+      <section class="result-card" id="resultCard">
+        <span class="verdict-badge" id="verdictBadge">判定中</span>
+        <h2 class="verdict-title" id="verdictTitle">-</h2>
+        <p class="verdict-desc" id="verdictDesc">-</p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">純粋なお金の収支（予定期間）</div>
+            <div class="kpi-val" id="moneyNet">-</div>
+            <div class="kpi-sub" id="moneySub">初期費用・更新料差込み</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">年間で変わる自由時間（往復）</div>
+            <div class="kpi-val" id="timeSavedYear">-</div>
+            <div class="kpi-sub" id="timeValueSub">時間価値換算</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">時間価値込みのトータル収支</div>
+            <div class="kpi-val" id="totalNet">-</div>
+            <div class="kpi-sub" id="totalSub">予定期間トータル</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">初期費用の回収目安</div>
+            <div class="kpi-val" id="payback">-</div>
+            <div class="kpi-sub">時間価値込みの損益分岐</div>
+          </div>
+        </div>
+
+        <div class="action-box">
+          <span class="pr-tag">PR含む</span>
+          <strong id="actionHeading">この結果からのおすすめアクション</strong>
+          <ul class="action-list" id="actionList"></ul>
+          <a class="action-link" href="checklist.html">新生活・固定費チェックリストを見る →</a>
+          <button type="button" class="copy-btn" id="copyPromptBtn">AI判定用に結果をコピー</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a href="index.html">トップ</a> |
+        <a href="stations.html">535駅ランキング</a> |
+        <a href="checklist.html">新生活チェック</a> |
+        <a href="privacy.html">プライバシーポリシー</a> |
+        <a href="https://github.com/seed006/door-to-door-nav/issues" target="_blank" rel="noreferrer">お問い合わせ</a>
+      </div>
+    </footer>
+
+    <script>
+      const ids = [
+        'curRent',
+        'curMin',
+        'curRenewal',
+        'newRent',
+        'newMin',
+        'moveCost',
+        'officeDays',
+        'stayYears',
+        'hourlyValue',
+      ];
+
+      // URLパラメータがあれば初期値に反映（拡張機能や駅ランキングからの連携用）
+      const params = new URLSearchParams(location.search);
+      for (const id of ids) {
+        if (params.has(id)) {
+          document.getElementById(id).value = params.get(id);
+        }
+      }
+
+      const fmtYen = (v) => `${v >= 0 ? '+' : '-'}${Math.round(Math.abs(v)).toLocaleString()}円`;
+
+      let lastSummaryText = '';
+
+      function calc() {
+        const curRent = Number(document.getElementById('curRent').value) || 0;
+        const curMin = Number(document.getElementById('curMin').value) || 0;
+        const curRenewal = Number(document.getElementById('curRenewal').value) || 0;
+        const newRent = Number(document.getElementById('newRent').value) || 0;
+        const newMin = Number(document.getElementById('newMin').value) || 0;
+        const moveCost = Number(document.getElementById('moveCost').value) || 0;
+        const officeDays = Number(document.getElementById('officeDays').value) || 0;
+        const stayYears = Math.max(0.5, Number(document.getElementById('stayYears').value) || 1);
+        const hourlyValue = Number(document.getElementById('hourlyValue').value) || 0;
+
+        const months = stayYears * 12;
+        const rentDiffPerMonth = curRent - newRent; // 正なら新居が安い
+        const renewalSaved = stayYears >= 2 ? curRenewal * Math.floor(stayYears / 2) : 0;
+        const moneyNet = rentDiffPerMonth * months + renewalSaved - moveCost;
+
+        // 往復通勤時間の差（年48週想定）
+        const roundTripSavedMinPerDay = (curMin - newMin) * 2;
+        const hoursSavedYear = (roundTripSavedMinPerDay * officeDays * 48) / 60;
+        const timeValuePerMonth = ((hoursSavedYear * hourlyValue) / 12);
+        const totalTimeValue = hoursSavedYear * hourlyValue * stayYears;
+        const totalNet = moneyNet + totalTimeValue;
+
+        const monthlyTotalBenefit = rentDiffPerMonth + timeValuePerMonth;
+        const netUpfront = Math.max(0, moveCost - renewalSaved);
+        const paybackText =
+          monthlyTotalBenefit > 0
+            ? netUpfront === 0
+              ? 'すぐ回収'
+              : `約 ${(netUpfront / monthlyTotalBenefit).toFixed(1)}ヶ月`
+            : '回収不可';
+
+        const badge = document.getElementById('verdictBadge');
+        const title = document.getElementById('verdictTitle');
+        const desc = document.getElementById('verdictDesc');
+        const actionHeading = document.getElementById('actionHeading');
+        const actionList = document.getElementById('actionList');
+
+        if (totalNet >= 150000) {
+          badge.textContent = '引っ越す価値あり';
+          badge.style.background = '#059669';
+          title.textContent = '時間価値込みで大きくプラスです';
+          desc.textContent = '通勤短縮とコストのバランスが良く、予定期間で初期費用を十分に回収できそうです。';
+          actionHeading.textContent = '引っ越しが決まる前に確認したい項目';
+          actionList.innerHTML =
+            '<li>引越し見積もりを複数比較して繁忙期・通常期の最安を押さえる</li>' +
+            '<li>新居の光回線（対応設備・10G有無）を早めに確認</li>' +
+            '<li>滞在年数が短い場合は家具・家電レンタルも比較対象に</li>';
+        } else if (totalNet >= -100000) {
+          badge.textContent = '様子見・要比較';
+          badge.style.background = '#d97706';
+          title.textContent = '僅差です（部屋の快適さ次第）';
+          desc.textContent = '金銭・時間の差が小さいため、日当たり・騒音・広さ・坂道などの満足度差で判断するのがおすすめです。';
+          actionHeading.textContent = '判断を固める前にチェック';
+          actionList.innerHTML =
+            '<li>今の部屋のまま電力・光回線の固定費を下げた場合とも比較</li>' +
+            '<li>候補物件の「帰り道の坂道・信号待ち・駅構内」を現地で確認</li>';
+        } else {
+          badge.textContent = '今はステイ推奨';
+          badge.style.background = '#dc2626';
+          title.textContent = '無理に引っ越さない方が得です';
+          desc.textContent = '初期費用や家賃差の負担が重く、予定期間内に元が取れにくい計算です。今の部屋で固定費を見直す方が確実にお得になります。';
+          actionHeading.textContent = '今の部屋のままできる固定費削減（引越し不要）';
+          actionList.innerHTML =
+            '<li>電気代のプラン切替（今の部屋のままWeb申込で完結）</li>' +
+            '<li>光回線の事業者変更・転用で月額固定費を見直し</li>' +
+            '<li>もっと安い・近い好条件物件が出たらまた拡張機能で比較</li>';
+        }
+
+        document.getElementById('moneyNet').textContent = fmtYen(moneyNet);
+        document.getElementById('moneyNet').style.color = moneyNet >= 0 ? '#059669' : '#dc2626';
+        document.getElementById('moneySub').textContent = `月額差 ${fmtYen(rentDiffPerMonth)} / 更新料差 ${fmtYen(renewalSaved)}`;
+
+        document.getElementById('timeSavedYear').textContent = `${hoursSavedYear >= 0 ? '+' : ''}${hoursSavedYear.toFixed(0)}時間/年`;
+        document.getElementById('timeSavedYear').style.color = hoursSavedYear >= 0 ? '#059669' : '#dc2626';
+        document.getElementById('timeValueSub').textContent = `換算価値 ${fmtYen(totalTimeValue)}（${stayYears}年）`;
+
+        document.getElementById('totalNet').textContent = fmtYen(totalNet);
+        document.getElementById('totalNet').style.color = totalNet >= 0 ? '#059669' : '#dc2626';
+        document.getElementById('totalSub').textContent = `${stayYears}年間・出社週${officeDays}日想定`;
+
+        document.getElementById('payback').textContent = paybackText;
+
+        lastSummaryText = [
+          '以下の引っ越し損得試算をもとに、「本当に引っ越すべきか／今はステイすべきか」を中立にアドバイスしてください。',
+          `・今の部屋: 総家賃 ${curRent.toLocaleString()}円 / 実質片道 ${curMin}分 / 更新料 ${curRenewal.toLocaleString()}円`,
+          `・新居候補: 総家賃 ${newRent.toLocaleString()}円 / 実質片道 ${newMin}分 / 初期費用+引越 ${moveCost.toLocaleString()}円`,
+          `・前提: 週${officeDays}日出社 / 予定${stayYears}年 / 時給換算${hourlyValue.toLocaleString()}円`,
+          `・結果: お金収支 ${fmtYen(moneyNet)} / 年間時間差 ${hoursSavedYear.toFixed(0)}時間 / トータル収支 ${fmtYen(totalNet)} / 回収 ${paybackText}`,
+          '・今の部屋の満足点/不満点（ここを追記）:',
+        ].join('\n');
+      }
+
+      for (const id of ids) {
+        document.getElementById(id).addEventListener('input', calc);
+      }
+      document.getElementById('copyPromptBtn').addEventListener('click', async (e) => {
+        try {
+          await navigator.clipboard.writeText(lastSummaryText);
+          e.target.textContent = 'コピーしました！';
+          setTimeout(() => {
+            e.target.textContent = 'AI判定用に結果をコピー';
+          }, 1600);
+        } catch {
+          window.prompt('コピーしてAIに貼ってください', lastSummaryText);
+        }
+      });
+
+      calc();
+    </script>
+  </body>
+</html>
