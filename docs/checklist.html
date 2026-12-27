@@ -133,6 +133,16 @@
         color: var(--muted);
         margin: 0 8px;
       }
+      .d2d-side-ad { display: none; }
+      @media (min-width: 1280px) {
+        .d2d-side-ad { display: flex; flex-direction: column; gap: 10px; position: fixed; top: 84px; width: 160px; z-index: 20; }
+        .d2d-side-ad-left { left: 10px; }
+        .d2d-side-ad-right { right: 10px; }
+        .d2d-side-ad-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; font-size: 12px; line-height: 1.55; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+        .d2d-side-ad-label { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 10px; font-weight: 700; margin-bottom: 6px; }
+        .d2d-side-ad-card a { color: #0f62fe; text-decoration: none; font-weight: 600; }
+        .d2d-side-ad-card a:hover { text-decoration: underline; }
+      }
     </style>
   </head>
   <body>
@@ -231,6 +241,24 @@
       </section>
     </main>
 
+    <aside class="d2d-side-ad d2d-side-ad-left" aria-label="PR広告">
+      <!-- A8 160x600 バナーHTML差し込み口 -->
+      <div class="d2d-side-ad-card">
+        <span class="d2d-side-ad-label">PR</span>
+        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CQFSKY+4SHG+5YJRM" rel="nofollow">複雑な条件なし！契約期間しばりなし光回線【おてがる光】</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PJ+CQFSKY+4SHG+5YJRM" alt=""></div>
+      </div>
+      <div class="d2d-side-ad-card">
+        <span class="d2d-side-ad-label">PR</span>
+        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CRMNSI+1QFI+354SDE" rel="nofollow">【DTI 光】 最低利用期間も違約金もなし！！</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BJ0PJ+CRMNSI+1QFI+354SDE" alt=""></div>
+      </div>
+    </aside>
+    <aside class="d2d-side-ad d2d-side-ad-right" aria-label="PR広告">
+      <!-- A8 160x600 バナーHTML差し込み口 -->
+      <div class="d2d-side-ad-card">
+        <span class="d2d-side-ad-label">PR</span>
+        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CLOBQQ+OE2+HV7V6" rel="nofollow">新生活の家具家電はレンタルがお得！<br>他社を圧倒する安さ、品揃えをご確認ください。<br>家具家電レンタルのかして！どっとこむ</a><img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BJ0PJ+CLOBQQ+OE2+HV7V6" alt=""></div>
+      </div>
+    </aside>
     <footer>
       <div class="wrap">
         <a href="index.html">トップへ戻る</a> |
