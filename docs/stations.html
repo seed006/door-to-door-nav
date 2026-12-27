@@ -300,6 +300,27 @@
         border: 3px solid #fff;
         box-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
       }
+      .adv-details {
+        margin-top: 8px;
+        border-top: 1px solid var(--border);
+        padding-top: 8px;
+      }
+      .adv-details summary {
+        cursor: pointer;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #334155;
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: #f8fafc;
+      }
+      .adv-details summary::-webkit-details-marker { display: none; }
+      .adv-details[open] summary { margin-bottom: 10px; color: var(--primary); border-color: #bfdbfe; background: #eff6ff; }
       .hidden { display: none !important; }
 
       .promo {
@@ -413,98 +434,84 @@
     </header>
 
     <main class="wrap">
-      <h1>「どの駅なら本当に近い？」東京23区＋近郊 実質ドアトゥドア比較</h1>
-      <p class="lead">
-        電車の乗車時間だけでなく、<strong>自宅を出る時間・駅までの徒歩と信号・駅構内の深さ・乗換・到着駅から職場まで</strong>を全部足し合わせた「本当にドアからドアまでかかる時間」で比較します。対象：東京23区＋川崎・浦安・川口・三鷹等の近郊駅（52路線・計535駅）。
+      <h1 style="font-size:clamp(20px,3.5vw,26px);letter-spacing:-0.01em;">東京23区＋近郊 実質ドアトゥドア地図</h1>
+      <p class="lead" style="margin-bottom:10px;font-size:13px;">
+        駅を選ぶか地図を長押し（PCは右クリック）すると、徒歩・信号・構内・乗換・EV待ち込みの実時間が出ます。
       </p>
 
-      <div class="howto">
-        <div class="howto-step">
-          <strong>STEP 1</strong>
-          勤務先（目的地）の駅を選ぶ
-        </div>
-        <div class="howto-step">
-          <strong>STEP 2</strong>
-          自宅徒歩・館内EV・混雑条件を調整する
-        </div>
-        <div class="howto-step">
-          <strong>STEP 3</strong>
-          行をクリックして<strong>内訳バー</strong>を確認＆損得試算へ
-        </div>
-      </div>
-
-      <section class="panel">
-        <div class="panel-title">① 勤務先（目的地）の駅を選ぶ</div>
-        <div class="preset-row" id="presets"></div>
-
-        <div class="controls-grid">
-          <label>
-            目的地駅（東京23区＋近郊 計535駅）
-            <input id="destInput" type="text" list="allStations" value="東京" placeholder="例: 渋谷" />
-            <datalist id="allStations"></datalist>
+      <section class="panel" style="padding:12px 14px;margin-bottom:10px;">
+        <div class="preset-row" id="presets" style="margin-bottom:6px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;">
+          <input id="destInput" type="text" list="allStations" value="東京" placeholder="駅名で検索（535駅）" style="width:140px;padding:5px 8px;" />
+          <datalist id="allStations"></datalist>
+          <select id="maxMin" style="padding:5px 8px;">
+            <option value="0">上限なし</option>
+            <option value="30">30分以内</option>
+            <option value="40" selected>40分以内</option>
+            <option value="50">50分以内</option>
+            <option value="60">60分以内</option>
+          </select>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-weight:600;color:#334155;">
+            <input id="directOnly" type="checkbox" /> 直通のみ
           </label>
-          <label>
-            目的地B（任意・共働き等）
-            <input id="destInputB" type="text" list="allStations" value="" placeholder="例: 新宿（未入力可）" />
-          </label>
-          <label>
-            自宅の玄関〜外（EV等・分）
-            <input id="homeExitMin" type="number" min="0" max="15" step="0.5" value="2" />
-          </label>
-          <label>
-            自宅→最寄駅 公称徒歩（分）
-            <input id="walkMin" type="number" min="1" max="25" value="6" />
-          </label>
-          <label>
-            到着駅→職場 徒歩（分）
-            <input id="officeTotalMin" type="number" min="0" max="25" step="0.5" value="7" />
-          </label>
-          <label>
-            館内EV・ゲート（分）
-            <input id="officeLobbyMin" type="number" min="0" max="15" step="0.5" value="3" />
-          </label>
-          <label>
-            駅構内（改札・混雑差）
-            <select id="stationMode">
-              <option value="smooth">スムーズ（近い改札）</option>
-              <option value="standard" selected>標準</option>
-              <option value="crowded">混雑（遠い改札・朝）</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="sub-controls">
-          <label>並び替え:
-            <select id="sortMode">
-              <option value="time" selected>実質時間順</option>
-              <option value="comfort">快適・ラク順（乗換+4分換算）</option>
-              <option value="maxAB">遅い方最小（2拠点）</option>
-            </select>
-          </label>
-          <label>地形:
-            <select id="terrainFilter">
-              <option value="all" selected>指定なし</option>
-              <option value="high">高台のみ</option>
-              <option value="notLow">低地以外</option>
-            </select>
-          </label>
-          <label>上限:
-            <select id="maxMin">
-              <option value="0">すべて表示</option>
-              <option value="30">30分以内</option>
-              <option value="40" selected>40分以内</option>
-              <option value="50">50分以内</option>
-              <option value="60">60分以内</option>
-            </select>
-          </label>
-          <label><input id="directOnly" type="checkbox" /> 乗換なし（直通0回）のみ</label>
-          <input id="query" type="text" placeholder="住む候補の駅名で絞込" style="width:160px;" />
           <span id="countLabel" style="margin-left:auto;font-size:12px;color:#64748b;font-weight:600;"></span>
         </div>
 
-        <div class="formula-bar" id="formulaBar">
-          計算式：自宅出る時間 ＋ 駅徒歩 ＋ 信号待ち推定 ＋ 駅構内・発車待ち ＋ 乗車・乗換 ＋ 到着後移動・館内EV（行をクリックすると各駅の内訳が開きます）
-        </div>
+        <details class="adv-details">
+          <summary>条件を細かく調整（徒歩・EV・2拠点・地形）</summary>
+          <div class="controls-grid">
+            <label>
+              目的地B（任意・共働き等）
+              <input id="destInputB" type="text" list="allStations" value="" placeholder="例: 新宿（未入力可）" />
+            </label>
+            <label>
+              自宅の玄関〜外（EV等・分）
+              <input id="homeExitMin" type="number" min="0" max="15" step="0.5" value="2" />
+            </label>
+            <label>
+              自宅→最寄駅 公称徒歩（分）
+              <input id="walkMin" type="number" min="1" max="25" value="6" />
+            </label>
+            <label>
+              到着駅→職場 徒歩（分）
+              <input id="officeTotalMin" type="number" min="0" max="25" step="0.5" value="7" />
+            </label>
+            <label>
+              館内EV・ゲート（分）
+              <input id="officeLobbyMin" type="number" min="0" max="15" step="0.5" value="3" />
+            </label>
+            <label>
+              駅構内（改札・混雑差）
+              <select id="stationMode">
+                <option value="smooth">スムーズ（近い改札）</option>
+                <option value="standard" selected>標準</option>
+                <option value="crowded">混雑（遠い改札・朝）</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="sub-controls">
+            <label>並び替え:
+              <select id="sortMode">
+                <option value="time" selected>実質時間順</option>
+                <option value="comfort">快適・ラク順（乗換+4分換算）</option>
+                <option value="maxAB">遅い方最小（2拠点）</option>
+              </select>
+            </label>
+            <label>地形:
+              <select id="terrainFilter">
+                <option value="all" selected>指定なし</option>
+                <option value="high">高台のみ</option>
+                <option value="notLow">低地以外</option>
+              </select>
+            </label>
+            <input id="query" type="text" placeholder="住む候補の駅名で絞込" style="width:160px;" />
+          </div>
+
+          <div class="formula-bar" id="formulaBar">
+            計算式：自宅出る時間 ＋ 駅徒歩 ＋ 信号待ち推定 ＋ 駅構内・発車待ち ＋ 乗車・乗換 ＋ 到着後移動・館内EV
+          </div>
+        </details>
       </section>
 
       <div class="view-toggle-bar">

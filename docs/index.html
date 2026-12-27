@@ -63,7 +63,7 @@
     </script>
     <style>
       :root {
-        --bg: #f8fafc;
+        --bg: #fafafa;
         --surface: #ffffff;
         --text: #0f172a;
         --muted: #475569;
@@ -297,37 +297,68 @@
     </header>
 
     <main class="wrap">
-      <section class="hero">
-        <span class="badge">無料 Chrome 拡張機能</span>
-        <h1>「駅徒歩◯分」ではなく、<br />本当のドアトゥドア時間で部屋を選ぶ。</h1>
-        <p class="lead">
-          普段通り SUUMO を開くだけで、信号待ち・踏切・坂道・駅構内の深さ・館内EV待ちまで含めた実質所要時間を物件カードに直接表示。ページをまたいだ比較や、AI引越し判定用サマリーのコピーにも対応しています。
+      <section class="hero" style="text-align:left;padding:34px 0 22px;">
+        <h1 style="font-size:clamp(24px,4vw,34px);letter-spacing:-0.02em;color:#18181b;margin:0 0 10px;">
+          「駅徒歩5分」と「会社に着く時間」は、だいたい違う。
+        </h1>
+        <p class="lead" style="margin:0 0 18px;max-width:680px;color:#52525b;font-size:14.5px;">
+          自宅のEV・信号待ち・駅構内の深さ・乗換・到着駅から職場までを足し合わせて、東京23区と近郊（52路線・535駅）から「本当に近い駅」を地図で探せる無料ツールです。
         </p>
-        <a class="cta-btn" href="stations.html">駅ランキングを試す</a>
-        <a class="cta-btn" href="simulator.html" style="background:#0f172a;margin-left:8px;">引っ越し損得を試算</a>
-        <a class="cta-btn" href="extension.html" style="background:#059669;margin-left:8px;">Chrome拡張機能を見る</a>
-        <span class="cta-sub">アカウント登録不要・サーバー送信なし・完全無料</span>
+
+        <div style="background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:14px 16px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:13px;">
+          <div>
+            <div style="font-size:11px;color:#71717a;margin-bottom:2px;">よくある検索画面の表示（例：大井町→東京）</div>
+            <div style="font-size:19px;font-weight:700;color:#71717a;text-decoration:line-through;">徒歩5分 + 乗車12分 = 17分</div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:#0f62fe;font-weight:600;margin-bottom:2px;">このツールの計算（実質ドアトゥドア）</div>
+            <div style="font-size:20px;font-weight:800;color:#18181b;">32分前後 <span style="font-size:12px;color:#b45309;font-weight:600;">（+15分）</span></div>
+            <div style="font-size:11px;color:#71717a;margin-top:2px;">家EV 2m + 徒歩/信号 6.3m + 構内/待ち 5m + 乗車 12m + 駅→職場/EV 7m</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;color:#52525b;margin-bottom:6px;">勤務先の駅を選んで地図を開く：</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a href="stations.html?to=%E6%9D%B1%E4%BA%AC" style="padding:7px 14px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;color:#18181b;text-decoration:none;font-size:13px;font-weight:600;">東京</a>
+            <a href="stations.html?to=%E6%96%B0%E5%AE%BF" style="padding:7px 14px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;color:#18181b;text-decoration:none;font-size:13px;font-weight:600;">新宿</a>
+            <a href="stations.html?to=%E6%B8%8B%E8%B0%B7" style="padding:7px 14px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;color:#18181b;text-decoration:none;font-size:13px;font-weight:600;">渋谷</a>
+            <a href="stations.html?to=%E5%93%81%E5%B7%9D" style="padding:7px 14px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;color:#18181b;text-decoration:none;font-size:13px;font-weight:600;">品川</a>
+            <a href="stations.html?to=%E6%B1%A0%E8%A2%8B" style="padding:7px 14px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;color:#18181b;text-decoration:none;font-size:13px;font-weight:600;">池袋</a>
+            <a href="stations.html?to=%E5%A4%A7%E6%89%8B%E7%94%BA" style="padding:7px 14px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;color:#18181b;text-decoration:none;font-size:13px;font-weight:600;">大手町</a>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px;">
+          <a class="cta-btn" href="stations.html" style="border-radius:8px;padding:10px 20px;font-size:14px;">自分の勤務先で地図を開く</a>
+          <a href="simulator.html" style="color:#18181b;text-decoration:underline;font-size:13px;font-weight:600;">引っ越すべきか計算する</a>
+          <a href="extension.html" style="color:#52525b;text-decoration:underline;font-size:13px;">SUUMO用Chrome拡張機能</a>
+        </div>
       </section>
 
-      <section id="features" class="section">
-        <div class="grid-3">
-          <div class="card">
-            <h3>SUUMO上に直接埋め込み</h3>
-            <p>
-              別サイトへコピペする手間はゼロ。一覧・詳細ページの各物件に、実質時間と想定レンジ（±分）、内訳バーを自動で表示します。
-            </p>
+      <section class="section" style="padding:10px 0;">
+        <div class="card" style="background:#fafafa;border-color:#e4e4e7;">
+          <p style="margin:0;font-size:13px;color:#3f3f46;line-height:1.75;">
+            自分の部屋探しで「本当に引っ越す価値があるか」を数字で確かめたくて作りました。結果、自分の場合は今の部屋のままの方が得だと分かったので引っ越しませんでした。不動産の斡旋はせず、入力データもサーバーには送っていません。コードは
+            <a href="https://github.com/seed006/door-to-door-nav" target="_blank" rel="noreferrer" style="color:#0f62fe;">GitHub</a>
+            で公開しています。
+          </p>
+        </div>
+      </section>
+
+      <section id="features" class="section" style="padding:12px 0;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+          <div class="card" style="border-color:#e4e4e7;">
+            <h3>SUUMOをそのまま見る</h3>
+            <p>Chrome拡張機能を入れると、別サイトにコピペせずに各物件へ実質時間と幅（±分）が直接出ます。</p>
           </div>
-          <div class="card">
-            <h3>標高・信号・駅構内を反映</h3>
-            <p>
-              国土地理院の標高APIとOpenStreetMapを活用し、行き・帰りの坂道や信号・踏切待ちを可視化。東京23区＋近郊（川崎・浦安等）52路線・計535駅の最短ルートを内蔵しています。
-            </p>
+          <div class="card" style="border-color:#e4e4e7;">
+            <h3>坂道・信号・駅構内</h3>
+            <p>国土地理院の標高APIとOpenStreetMapから、行き帰りの坂道や信号・踏切の傾向を足し込みます。</p>
           </div>
-          <div class="card">
-            <h3>ページ横断ストック比較</h3>
-            <p>
-              閲覧した物件をブラウザ内に自動名寄せでストック。管理費・共益費込みの総家賃（5,000円刻み）や実質時間順・コスパ順・お気に入りで比較できます。
-            </p>
+          <div class="card" style="border-color:#e4e4e7;">
+            <h3>正直な「幅」で出す</h3>
+            <p>番地が非公開（町丁目止まり）の物件はドア位置が分からないため、断定せず想定レンジで表示します。</p>
           </div>
         </div>
       </section>
