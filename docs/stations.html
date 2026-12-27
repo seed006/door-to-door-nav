@@ -315,9 +315,14 @@
       footer a { color: var(--muted); margin: 0 8px; }
       .d2d-banner-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 12px; }
       .d2d-banner-row img { max-width: 100%; height: auto; vertical-align: middle; }
+      .d2d-mobile-banner { display: none; }
+      @media (max-width: 767px) {
+        .d2d-mobile-banner { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 14px auto; text-align: center; }
+        .d2d-mobile-banner img { max-width: 100%; height: auto; vertical-align: middle; }
+      }
       .d2d-side-ad { display: none; }
       @media (min-width: 1280px) {
-        .d2d-side-ad { display: flex; flex-direction: column; gap: 10px; position: fixed; top: 84px; width: 180px; z-index: 20; }
+        .d2d-side-ad { display: flex; flex-direction: column; gap: 10px; position: fixed; top: 84px; width: 180px; max-height: calc(100vh - 100px); overflow-y: auto; z-index: 20; }
         .d2d-side-ad-left { left: 10px; }
         .d2d-side-ad-right { right: 10px; }
         .d2d-side-ad-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; font-size: 12px; line-height: 1.55; box-shadow: 0 2px 8px rgba(15,23,42,0.04); text-align: center; }
@@ -491,6 +496,13 @@
         </div>
       </section>
 
+      <div class="d2d-mobile-banner">
+        <span style="display:inline-block;padding:1px 6px;border-radius:999px;background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;font-size:10px;font-weight:700;">PR</span>
+        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+50ZSOI+4HN6+TSQTT" rel="nofollow">
+<img border="0" width="320" height="50" alt="" src="https://www23.a8.net/svt/bgt?aid=261227865304&wid=001&eno=01&mid=s00000020949005005000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ0PL+50ZSOI+4HN6+TSQTT" alt=""></div>
+      </div>
+
       <section class="panel" style="margin-top:14px;">
         <div style="margin-bottom:8px;">
           <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;font-size:11px;font-weight:700;">PR・広告</span>
@@ -517,6 +529,12 @@
           <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CLOBQQ+OE2+HY7W1" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261227863762&wid=001&eno=01&mid=s00000003161003015000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ0PJ+CLOBQQ+OE2+HY7W1" alt=""></div>
+          <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+50ZSOI+4HN6+TTDZ5" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261227865304&wid=001&eno=01&mid=s00000020949005008000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+50ZSOI+4HN6+TTDZ5" alt=""></div>
+          <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+54KEB6+2W92+1NJZN5" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261227865310&wid=001&eno=01&mid=s00000013511010003000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BJ0PL+54KEB6+2W92+1NJZN5" alt=""></div>
         </div>
       </section>
     </main>
@@ -524,29 +542,17 @@
     <aside class="d2d-side-ad d2d-side-ad-left" aria-label="PR広告">
       <div class="d2d-side-ad-card">
         <span class="d2d-side-ad-label">PR</span>
-        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CRMNSI+1QFI+3587TT" rel="nofollow">
-<img border="0" width="160" height="160" alt="" src="https://www24.a8.net/svt/bgt?aid=261227863772&wid=001&eno=01&mid=s00000008091019018000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PJ+CRMNSI+1QFI+3587TT" alt=""></div>
-      </div>
-      <div class="d2d-side-ad-card">
-        <span class="d2d-side-ad-label">PR</span>
-        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CQFSKY+4SHG+61RI9" rel="nofollow">
-<img border="0" width="120" height="60" alt="" src="https://www24.a8.net/svt/bgt?aid=261227863770&wid=001&eno=01&mid=s00000022354001016000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BJ0PJ+CQFSKY+4SHG+61RI9" alt=""></div>
+        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+4WTRG2+3YJ4+64JTD" rel="nofollow">
+<img border="0" width="160" height="600" alt="" src="https://www22.a8.net/svt/bgt?aid=261227865297&wid=001&eno=01&mid=s00000018472001029000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BJ0PL+4WTRG2+3YJ4+64JTD" alt=""></div>
       </div>
     </aside>
     <aside class="d2d-side-ad d2d-side-ad-right" aria-label="PR広告">
       <div class="d2d-side-ad-card">
         <span class="d2d-side-ad-label">PR</span>
-        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CLOBQQ+OE2+HXD0X" rel="nofollow">
-<img border="0" width="125" height="125" alt="" src="https://www25.a8.net/svt/bgt?aid=261227863762&wid=001&eno=01&mid=s00000003161003011000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ0PJ+CLOBQQ+OE2+HXD0X" alt=""></div>
-      </div>
-      <div class="d2d-side-ad-card">
-        <span class="d2d-side-ad-label">PR</span>
-        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CLOBQQ+OE2+HVV0H" rel="nofollow">
-<img border="0" width="120" height="90" alt="" src="https://www24.a8.net/svt/bgt?aid=261227863762&wid=001&eno=01&mid=s00000003161003004000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ0PJ+CLOBQQ+OE2+HVV0H" alt=""></div>
+        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+4UG10Y+2E90+67JU9" rel="nofollow">
+<img border="0" width="160" height="600" alt="" src="https://www20.a8.net/svt/bgt?aid=261227865293&wid=001&eno=01&mid=s00000011178001043000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+4UG10Y+2E90+67JU9" alt=""></div>
       </div>
     </aside>
     <footer>
