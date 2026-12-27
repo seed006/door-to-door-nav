@@ -420,17 +420,17 @@
 
       <div class="view-toggle-bar">
         <div class="view-toggle" role="tablist" aria-label="表示切替">
-          <button type="button" class="toggle-btn active" id="viewListBtn" role="tab" aria-selected="true">リスト表示</button>
-          <button type="button" class="toggle-btn" id="viewMapBtn" role="tab" aria-selected="false">地図表示</button>
+          <button type="button" class="toggle-btn" id="viewListBtn" role="tab" aria-selected="false">リスト表示</button>
+          <button type="button" class="toggle-btn active" id="viewMapBtn" role="tab" aria-selected="true">地図表示</button>
         </div>
-        <span id="viewHint" class="view-hint"></span>
+        <span id="viewHint" class="view-hint">地図を長押し（PCは右クリック）して勤務先の位置を指定できます</span>
         <div class="tool-actions">
           <button type="button" class="action-btn primary-outline" id="copyAiBtn">上位15駅をAI相談用にコピー</button>
           <button type="button" class="action-btn" id="copyUrlBtn">条件URLをコピー</button>
         </div>
       </div>
 
-      <div class="table-wrap" id="listPanel">
+      <div class="table-wrap hidden" id="listPanel">
         <table>
           <thead>
             <tr>
@@ -446,9 +446,9 @@
         </table>
       </div>
 
-      <section class="map-panel hidden" id="mapPanel">
+      <section class="map-panel" id="mapPanel">
         <div class="map-hint-bar">
-          <span id="mapPinInfo">地図をクリックして勤務先（目的地）の位置を指定できます</span>
+          <span id="mapPinInfo">地図を長押し（PCは右クリック）して勤務先の位置を指定できます</span>
           <button type="button" class="map-reset-btn hidden" id="mapResetBtn">駅指定に戻す</button>
         </div>
         <div id="stationMap"></div>
@@ -527,7 +527,7 @@
       let routeCache = new Map();
       let lastRows = [];
       let expandedName = null;
-      let currentView = 'list';
+      let currentView = 'map';
       let customPin = null; // { lat, lng, nearest: [{ name, walkMin }] }
       let openDataStations = {};
 
@@ -713,9 +713,9 @@
           const summary = customPin.nearest
             .map((n) => `${escapeHtml(n.name)}（徒歩${n.walkMin.toFixed(1)}分）`)
             .join(' / ');
-          mapPinInfoEl.innerHTML = `指定地点から最寄り: <strong>${summary}</strong>（再クリックで移動）`;
+          mapPinInfoEl.innerHTML = `指定地点から最寄り: <strong>${summary}</strong>（長押し・右クリックで移動）`;
         } else {
-          mapPinInfoEl.textContent = '地図をクリックして勤務先（目的地）の位置を指定できます';
+          mapPinInfoEl.textContent = '地図を長押し（PCは右クリック）して勤務先の位置を指定できます';
         }
       }
 
@@ -950,9 +950,61 @@
           maxZoom: 19,
         }).addTo(map);
         markersLayer = L.layerGroup().addTo(map);
-        map.on('click', (e) => {
+
+        // PC右クリックで目的地ピンを設定
+        map.on('contextmenu', (e) => {
+          if (e.originalEvent) e.originalEvent.preventDefault();
           setCustomPin(e.latlng.lat, e.latlng.lng);
         });
+
+        // タッチ/マウス長押し（約550ms・8px超の移動でキャンセル）で目的地ピンを設定
+        const container = map.getContainer();
+        let holdTimer = null;
+        let startX = 0;
+        let startY = 0;
+        const cancelHold = () => {
+          if (holdTimer !== null) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+        };
+        const beginHold = (clientX, clientY) => {
+          cancelHold();
+          startX = clientX;
+          startY = clientY;
+          holdTimer = setTimeout(() => {
+            holdTimer = null;
+            const rect = container.getBoundingClientRect();
+            const latlng = map.containerPointToLatLng([clientX - rect.left, clientY - rect.top]);
+            setCustomPin(latlng.lat, latlng.lng);
+          }, 550);
+        };
+        const moveHold = (clientX, clientY) => {
+          if (holdTimer === null) return;
+          if (Math.hypot(clientX - startX, clientY - startY) > 8) cancelHold();
+        };
+
+        if (window.PointerEvent) {
+          container.addEventListener('pointerdown', (e) => {
+            if (e.button === 2) return; // 右クリックは contextmenu で処理
+            beginHold(e.clientX, e.clientY);
+          });
+          container.addEventListener('pointermove', (e) => moveHold(e.clientX, e.clientY));
+          container.addEventListener('pointerup', cancelHold);
+          container.addEventListener('pointercancel', cancelHold);
+          container.addEventListener('pointerleave', cancelHold);
+        } else {
+          container.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) { cancelHold(); return; }
+            beginHold(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+          container.addEventListener('touchmove', (e) => {
+            if (e.touches.length !== 1) { cancelHold(); return; }
+            moveHold(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+          container.addEventListener('touchend', cancelHold);
+          container.addEventListener('touchcancel', cancelHold);
+        }
       }
 
       function renderMap(rows) {
@@ -1106,13 +1158,16 @@
         viewMapBtn.setAttribute('aria-selected', String(isMap));
         listPanel.classList.toggle('hidden', isMap);
         mapPanel.classList.toggle('hidden', !isMap);
-        viewHintEl.textContent = isMap ? '地図をクリックして勤務先（目的地）の位置を指定できます' : '';
+        viewHintEl.textContent = isMap ? '地図を長押し（PCは右クリック）して勤務先の位置を指定できます' : '';
         if (isMap) {
           initMap();
           requestAnimationFrame(() => {
             map.invalidateSize();
             renderAll();
           });
+          setTimeout(() => {
+            if (map && currentView === 'map') map.invalidateSize();
+          }, 150);
         }
       }
 
@@ -1146,7 +1201,7 @@
 
       setDestination(initParams.get('to') || '東京');
       if (initParams.has('toB')) setDestinationB(initParams.get('toB'));
-      if (initParams.get('view') === 'map') setView('map');
+      setView(initParams.get('view') === 'list' ? 'list' : 'map');
       loadOpenData();
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     </script>
