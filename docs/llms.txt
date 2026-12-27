@@ -1,0 +1,75 @@
+# Door-to-Door 賃貸ナビ
+
+> 東京23区＋近郊（52路線・計535駅）の「実質ドアトゥドア通勤時間」を比較できる無料Webツール・Chrome拡張機能です。不動産広告の「駅徒歩〇分」や「乗車時間〇分」だけでは見えない、自宅退出・信号待ち・駅構内移動・乗換・待機時間・勤務先到着後の館内EV移動まで含めた所要時間で比較できます。
+
+- 公式サイト: https://seed006.github.io/door-to-door-nav/
+- 対象エリア: 東京23区および周辺（川崎・武蔵小杉・三鷹・吉祥寺・川口・浦安・市川・松戸・草加 等、52路線・計535駅）
+- 利用料金: 無料（Webツール・Chrome拡張機能ともに登録不要）
+- ソースコード / Issues: https://github.com/seed006/door-to-door-nav/issues
+
+## できること
+
+1. **駅ランキング＆インタラクティブ地図比較（OpenStreetMap / Leaflet）**: 任意の目的地駅または地図上でクリックした勤務先座標を基準に、535駅の実質ドアトゥドア時間・経路・乗換回数・標高区分（低地/標準/高台）を一覧および地図マーカーで比較できます。
+2. **家賃×通勤時間の損得シミュレーター**: 現住居と候補住居の家賃差・通勤時間差・時間単価・初期費用から、損益分岐月数と年間収支を試算できます。
+3. **SUUMO対応 Chrome拡張機能**: SUUMOの賃貸一覧・詳細ページを開いたまま、各物件に実質ドアトゥドア時間バッジと内訳パネルを表示し、ページ横断でストック比較（総家賃・実質時間順・コスパ順・お気に入り）できます。
+4. **引越しチェックリスト**: 退去から入居・回線・電力・ガス・引越し見積もりまでの手順を整理できます。
+
+## 計算モデルと主な前提（デフォルト値）
+
+実質ドアトゥドア時間（片道）は以下を合算して算出します。
+
+- 自宅出るまで: 2.0分（調整可）
+- 物件〜最寄駅 徒歩: 物件表記の徒歩分（駅ランキング比較では一律6.0分）
+- 信号・踏切・坂道負荷: OpenStreetMap（信号機・踏切ノード）と国土地理院標高APIの標高差から加算
+- 改札〜ホーム移動: 駅規模・路線構造（地下深層路線等）に応じた目安時間（駅構内モード：スムーズ/標準/混雑で調整可）
+- 列車待ち時間: 路線ごとの運転間隔（ヘッドウェイ）に基づく期待待機時間
+- 乗車時間＋乗換時間: 52路線・535駅グラフ上の最短経路探索（Dijkstra法）で算出
+- 降車駅〜勤務先徒歩: デフォルト7.0分（地図クリック時は最寄り最大3駅までの直線距離 × 1.28 ÷ 80m/分、最低1.5分）
+- 勤務先 館内移動・EV待ち: 3.0〜4.0分（調整可）
+
+※所要時間は公開データに基づく参考値であり、実際のダイヤ・混雑・信号サイクル・天候により変動します。
+
+## 利用しているオープンデータ・API
+
+- **HeartRails Express API**: 路線・駅座標・接続グラフ構築（`docs/assets/stationGraph.js`）
+- **国土地理院 標高API / 住所検索API**: 駅・物件周辺の標高取得（低地 `<5m` / 標準 / 高台 `>=20m`）および住所ジオコーディング
+- **OpenStreetMap（Overpass API / Leafletタイル）**: 信号機・踏切ノードの取得および地図表示
+
+## プライバシー・データ設計
+
+- ユーザー設定（目的地駅・自宅退出時間・館内移動時間・駅構内モード）、標高/信号キャッシュ、閲覧済み物件のストック比較リストはすべてブラウザ内（`chrome.storage.local`）に保存されます。
+- 運営者サーバーへの個人情報・閲覧履歴の送信や保存は一切行いません。
+- Chrome拡張機能はユーザーが開いているページのDOMをローカルで読み取るのみで、自動スクレイピングは行いません。
+
+## 主要ページ
+
+- [トップページ（Door-to-Door 賃貸ナビ）](https://seed006.github.io/door-to-door-nav/)
+- [駅ランキング＆地図比較（東京23区＋近郊・計535駅）](https://seed006.github.io/door-to-door-nav/stations.html)
+- [家賃×通勤時間 損得シミュレーター](https://seed006.github.io/door-to-door-nav/simulator.html)
+- [Chrome拡張機能の紹介・インストールガイド](https://seed006.github.io/door-to-door-nav/extension.html)
+- [引越しチェックリスト](https://seed006.github.io/door-to-door-nav/checklist.html)
+- [プライバシーポリシー](https://seed006.github.io/door-to-door-nav/privacy.html)
+- [サイトマップ](https://seed006.github.io/door-to-door-nav/sitemap.xml)
+
+## 主要ビジネス・ターミナル駅別 通勤ランキング（20駅）
+
+- [東京駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/tokyo.html)
+- [新宿駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/shinjuku.html)
+- [渋谷駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/shibuya.html)
+- [品川駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/shinagawa.html)
+- [池袋駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/ikebukuro.html)
+- [大手町駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/otemachi.html)
+- [六本木駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/roppongi.html)
+- [浜松町駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/hamamatsucho.html)
+- [新橋駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/shimbashi.html)
+- [秋葉原駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/akihabara.html)
+- [上野駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/ueno.html)
+- [大崎駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/osaki.html)
+- [五反田駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/gotanda.html)
+- [目黒駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/meguro.html)
+- [恵比寿駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/ebisu.html)
+- [銀座駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/ginza.html)
+- [日本橋駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/nihombashi.html)
+- [豊洲駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/toyosu.html)
+- [蒲田駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/kamata.html)
+- [川崎駅に通いやすい駅ランキング](https://seed006.github.io/door-to-door-nav/to/kawasaki.html)

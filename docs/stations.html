@@ -10,6 +10,26 @@
     />
     <meta name="theme-color" content="#0f62fe" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="canonical" href="https://seed006.github.io/door-to-door-nav/stations.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="駅ランキング（東京23区＋近郊・計535駅） | Door-to-Door 賃貸ナビ" />
+    <meta property="og:description" content="東京23区＋川崎・浦安・川口等の近郊駅（計535駅・52路線）を目的地に、自宅徒歩・信号待ち・駅構内・乗換・到着後移動まで含めた実質通勤時間で比較。" />
+    <meta property="og:url" content="https://seed006.github.io/door-to-door-nav/stations.html" />
+    <meta property="og:image" content="https://seed006.github.io/door-to-door-nav/assets/ogp.png" />
+    <meta property="og:site_name" content="Door-to-Door 賃貸ナビ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Door-to-Door 賃貸ナビ 駅ランキング",
+        "url": "https://seed006.github.io/door-to-door-nav/stations.html",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+        "description": "東京23区＋近郊（計535駅・52路線）の実質ドアトゥドア通勤時間を地図・リストで比較する無料Webアプリ。"
+      }
+    </script>
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -477,6 +497,10 @@
           <span><i class="legend-dot" style="background:#dc2626;"></i>51分以上</span>
           <span><i class="legend-dot" style="background:#0f172a;"></i>目的地（勤務先）</span>
         </div>
+      </section>
+
+      <section class="panel" style="margin-top:14px;font-size:12.5px;color:#475569;">
+        <strong style="color:#0f172a;">計算前提・出典</strong>：標準モデル（自宅出る2分＋駅徒歩6分＋信号待ち推定＋駅構内・発車待ち・乗車・乗換＋到着駅→職場7分＋館内EV・ゲート3分）。隣接駅など徒歩直行が早い場合は直行時間を採用。出典：HeartRails Express API / 国土地理院 標高API / OpenStreetMap。
       </section>
 
       <section class="promo">

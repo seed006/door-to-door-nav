@@ -10,6 +10,56 @@
     />
     <meta name="theme-color" content="#0f62fe" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="canonical" href="https://seed006.github.io/door-to-door-nav/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Door-to-Door 賃貸ナビ | 駅徒歩のズレを可視化するChrome拡張機能" />
+    <meta property="og:description" content="SUUMOの物件一覧・詳細ページに、信号待ち・踏切・坂道・駅構内移動・館内EV込みの実質ドアトゥドア時間を直接表示する無料Chrome拡張機能。" />
+    <meta property="og:url" content="https://seed006.github.io/door-to-door-nav/" />
+    <meta property="og:image" content="https://seed006.github.io/door-to-door-nav/assets/ogp.png" />
+    <meta property="og:site_name" content="Door-to-Door 賃貸ナビ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Door-to-Door 賃貸ナビ",
+            "url": "https://seed006.github.io/door-to-door-nav/",
+            "description": "東京23区＋近郊（計535駅・52路線）の実質ドアトゥドア通勤時間を比較する無料ツール・Chrome拡張機能。"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "個人情報や閲覧履歴はどこかに送信されますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "いいえ。設定・キャッシュ・ストック一覧はすべてブラウザ内（chrome.storage.local）にのみ保存されます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "なぜ時間に「〜分〜分」と幅があるのですか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "番地非公開（町丁目止まり）による位置誤差や、駅構内の改札・番線・朝ラッシュの混雑差を正直に反映するためです。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "不具合・改善要望はどこに送ればいいですか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GitHub Issues からお知らせください。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <style>
       :root {
         --bg: #f8fafc;
@@ -296,6 +346,16 @@
             <a href="to/hamamatsucho.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">浜松町</a>
             <a href="to/shimbashi.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">新橋</a>
             <a href="to/akihabara.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">秋葉原</a>
+            <a href="to/ueno.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">上野</a>
+            <a href="to/osaki.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">大崎</a>
+            <a href="to/gotanda.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">五反田</a>
+            <a href="to/meguro.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">目黒</a>
+            <a href="to/ebisu.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">恵比寿</a>
+            <a href="to/ginza.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">銀座</a>
+            <a href="to/nihombashi.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">日本橋</a>
+            <a href="to/toyosu.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">豊洲</a>
+            <a href="to/kamata.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">蒲田</a>
+            <a href="to/kawasaki.html" style="display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">川崎</a>
           </div>
         </div>
       </section>

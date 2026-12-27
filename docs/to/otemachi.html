@@ -12,7 +12,116 @@
     <meta property="og:title" content="大手町駅まで本当に近い駅ランキング（実質ドアトゥドア時間） | Door-to-Door 賃貸ナビ" />
     <meta property="og:description" content="大手町駅を勤務先に、自宅徒歩6分・自宅出る2分・信号待ち・駅構内・乗換・到着後10分まで含めた実質ドアトゥドア時間の短い上位25駅を比較。東京23区＋近郊（計535駅・52路線）対応。" />
     <meta property="og:url" content="https://seed006.github.io/door-to-door-nav/to/otemachi.html" />
+    <meta property="og:image" content="https://seed006.github.io/door-to-door-nav/assets/ogp.png" />
     <meta property="og:site_name" content="Door-to-Door 賃貸ナビ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://seed006.github.io/door-to-door-nav/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "駅ランキング",
+          "item": "https://seed006.github.io/door-to-door-nav/stations.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "大手町駅",
+          "item": "https://seed006.github.io/door-to-door-nav/to/otemachi.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "大手町駅まで実質ドアトゥドア時間が短い駅（上位10駅）",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "大手町駅（約15分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "日本橋駅（約26分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "淡路町駅（約26分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "竹橋駅（約26分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "三越前駅（約27分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "二重橋前駅（約27分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "日比谷駅（約27分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "神保町駅（約27分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "茅場町駅（約27分）"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "東京駅（約28分）"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "大手町駅への実質ドアトゥドア時間はどのように計算していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準モデルとして、自宅を出る時間2分・自宅から最寄駅までの徒歩6分・信号待ち推定（約1.3分）・駅構内と発車待ち・乗車時間と乗換・到着駅から職場までの徒歩7分・館内EVとゲート3分を合算しています。隣接駅など徒歩直行の方が早い場合は徒歩直行を採用します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "対象エリアとデータ出典は何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "東京23区および川崎・浦安・川口・三鷹などの近郊駅（計535駅・52路線）を対象とし、HeartRails Express API・国土地理院 標高API・OpenStreetMapのオープンデータをもとに算出しています。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
     <style>
       :root { --bg: #f4f6f9; --surface: #fff; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --primary: #0f62fe; }
       * { box-sizing: border-box; }
@@ -326,6 +435,14 @@
           </tbody>
         </table>
       </div>
+
+      <section class="card">
+        <h2>計算前提・出典</h2>
+        <p style="margin:0;font-size:13px;color:var(--muted);">
+          標準モデル：自宅出る <strong>2分</strong> ＋ 駅徒歩 <strong>6分</strong> ＋ 信号待ち推定 <strong>約1.3分</strong> ＋ 駅構内・発車待ち・乗車・乗換 ＋ 到着駅→職場 <strong>7分</strong> ＋ 館内EV・ゲート <strong>3分</strong>。対象：東京23区＋近郊（計535駅・52路線）。<br />
+          出典：HeartRails Express API / 国土地理院 標高API / OpenStreetMap（地図・経路データをもとにブラウザ側で試算）
+        </p>
+      </section>
 
       <section class="card">
         <h2>他の主要駅への実質ドアトゥドア時間を見る</h2>

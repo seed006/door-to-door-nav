@@ -235,6 +235,50 @@ def render_page(slug: str, station_name: str, rows: list[dict], all_hubs: list[t
         for s, n in all_hubs
     )
 
+    json_ld_obj = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "トップ", "item": f"{SITE_BASE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "駅ランキング", "item": f"{SITE_BASE}/stations.html"},
+                    {"@type": "ListItem", "position": 3, "name": f"{station_name}駅", "item": canonical},
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "name": f"{station_name}駅まで実質ドアトゥドア時間が短い駅（上位10駅）",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": idx, "name": f"{r['name']}駅（約{int(round(r['total']))}分）"}
+                    for idx, r in enumerate(rows[:10], start=1)
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": f"{station_name}駅への実質ドアトゥドア時間はどのように計算していますか？",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "標準モデルとして、自宅を出る時間2分・自宅から最寄駅までの徒歩6分・信号待ち推定（約1.3分）・駅構内と発車待ち・乗車時間と乗換・到着駅から職場までの徒歩7分・館内EVとゲート3分を合算しています。隣接駅など徒歩直行の方が早い場合は徒歩直行を採用します。",
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "対象エリアとデータ出典は何ですか？",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "東京23区および川崎・浦安・川口・三鷹などの近郊駅（計535駅・52路線）を対象とし、HeartRails Express API・国土地理院 標高API・OpenStreetMapのオープンデータをもとに算出しています。",
+                        },
+                    },
+                ],
+            },
+        ],
+    }
+    json_ld_str = json.dumps(json_ld_obj, ensure_ascii=False, indent=2)
+
     return f"""<!doctype html>
 <html lang="ja">
   <head>
@@ -249,7 +293,12 @@ def render_page(slug: str, station_name: str, rows: list[dict], all_hubs: list[t
     <meta property="og:title" content="{html.escape(title)}" />
     <meta property="og:description" content="{html.escape(desc)}" />
     <meta property="og:url" content="{canonical}" />
+    <meta property="og:image" content="{SITE_BASE}/assets/ogp.png" />
     <meta property="og:site_name" content="Door-to-Door 賃貸ナビ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{json_ld_str}
+    </script>
     <style>
       :root {{ --bg: #f4f6f9; --surface: #fff; --border: #e2e8f0; --text: #0f172a; --muted: #475569; --primary: #0f62fe; }}
       * {{ box-sizing: border-box; }}
@@ -339,6 +388,14 @@ def render_page(slug: str, station_name: str, rows: list[dict], all_hubs: list[t
           </tbody>
         </table>
       </div>
+
+      <section class="card">
+        <h2>計算前提・出典</h2>
+        <p style="margin:0;font-size:13px;color:var(--muted);">
+          標準モデル：自宅出る <strong>2分</strong> ＋ 駅徒歩 <strong>6分</strong> ＋ 信号待ち推定 <strong>約1.3分</strong> ＋ 駅構内・発車待ち・乗車・乗換 ＋ 到着駅→職場 <strong>7分</strong> ＋ 館内EV・ゲート <strong>3分</strong>。対象：東京23区＋近郊（計535駅・52路線）。<br />
+          出典：HeartRails Express API / 国土地理院 標高API / OpenStreetMap（地図・経路データをもとにブラウザ側で試算）
+        </p>
+      </section>
 
       <section class="card">
         <h2>他の主要駅への実質ドアトゥドア時間を見る</h2>
