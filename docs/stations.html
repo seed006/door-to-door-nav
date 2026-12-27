@@ -244,6 +244,42 @@
       }
       .elev-tag.elev-low { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
       .elev-tag.elev-high { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+      .dual-tag {
+        display: block;
+        font-size: 11px;
+        color: #475569;
+        margin-top: 3px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .tool-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .action-btn {
+        border: 1px solid #cbd5e1;
+        background: var(--surface);
+        color: #1e293b;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 6px 11px;
+        cursor: pointer;
+        transition: background 0.12s ease, border-color 0.12s ease;
+      }
+      .action-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+      .action-btn.primary-outline { color: var(--primary); border-color: #93c5fd; background: #eff6ff; }
+      .action-btn.primary-outline:hover { background: #dbeafe; }
+      .dest-pin-icon-b {
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: #7c3aed;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
+      }
       .hidden { display: none !important; }
 
       .promo {
@@ -319,6 +355,10 @@
             <datalist id="allStations"></datalist>
           </label>
           <label>
+            目的地B（任意・共働き等）
+            <input id="destInputB" type="text" list="allStations" value="" placeholder="例: 新宿（未入力可）" />
+          </label>
+          <label>
             自宅の玄関〜外（EV等・分）
             <input id="homeExitMin" type="number" min="0" max="15" step="0.5" value="2" />
           </label>
@@ -341,6 +381,20 @@
         </div>
 
         <div class="sub-controls">
+          <label>並び替え:
+            <select id="sortMode">
+              <option value="time" selected>実質時間順</option>
+              <option value="comfort">快適・ラク順（乗換+4分換算）</option>
+              <option value="maxAB">遅い方最小（2拠点）</option>
+            </select>
+          </label>
+          <label>地形:
+            <select id="terrainFilter">
+              <option value="all" selected>指定なし</option>
+              <option value="high">高台のみ</option>
+              <option value="notLow">低地以外</option>
+            </select>
+          </label>
           <label>上限:
             <select id="maxMin">
               <option value="0">すべて表示</option>
@@ -351,7 +405,7 @@
             </select>
           </label>
           <label><input id="directOnly" type="checkbox" /> 乗換なし（直通0回）のみ</label>
-          <input id="query" type="text" placeholder="住む候補の駅名で絞込" style="width:170px;" />
+          <input id="query" type="text" placeholder="住む候補の駅名で絞込" style="width:160px;" />
           <span id="countLabel" style="margin-left:auto;font-size:12px;color:#64748b;font-weight:600;"></span>
         </div>
 
@@ -366,6 +420,10 @@
           <button type="button" class="toggle-btn" id="viewMapBtn" role="tab" aria-selected="false">地図表示</button>
         </div>
         <span id="viewHint" class="view-hint"></span>
+        <div class="tool-actions">
+          <button type="button" class="action-btn primary-outline" id="copyAiBtn">上位15駅をAI相談用にコピー</button>
+          <button type="button" class="action-btn" id="copyUrlBtn">条件URLをコピー</button>
+        </div>
       </div>
 
       <div class="table-wrap" id="listPanel">
@@ -434,10 +492,13 @@
       const presetsEl = document.getElementById('presets');
       const datalistEl = document.getElementById('allStations');
       const destInput = document.getElementById('destInput');
+      const destInputB = document.getElementById('destInputB');
       const homeExitEl = document.getElementById('homeExitMin');
       const walkMinEl = document.getElementById('walkMin');
       const officeTotalEl = document.getElementById('officeTotalMin');
       const stationModeEl = document.getElementById('stationMode');
+      const sortModeEl = document.getElementById('sortMode');
+      const terrainFilterEl = document.getElementById('terrainFilter');
       const maxMinEl = document.getElementById('maxMin');
       const directOnlyEl = document.getElementById('directOnly');
       const queryEl = document.getElementById('query');
@@ -447,13 +508,19 @@
       const viewListBtn = document.getElementById('viewListBtn');
       const viewMapBtn = document.getElementById('viewMapBtn');
       const viewHintEl = document.getElementById('viewHint');
+      const copyAiBtn = document.getElementById('copyAiBtn');
+      const copyUrlBtn = document.getElementById('copyUrlBtn');
       const listPanel = document.getElementById('listPanel');
       const mapPanel = document.getElementById('mapPanel');
       const mapPinInfoEl = document.getElementById('mapPinInfo');
       const mapResetBtn = document.getElementById('mapResetBtn');
 
       let currentDest = '東京';
+      let currentDestB = '';
       let currentStations = [];
+      let stationsBMap = new Map();
+      let routeCache = new Map();
+      let lastRows = [];
       let expandedName = null;
       let currentView = 'list';
       let customPin = null; // { lat, lng, nearest: [{ name, walkMin }] }
@@ -462,6 +529,14 @@
       let map = null;
       let markersLayer = null;
       let destMarker = null;
+      let destMarkerB = null;
+
+      function getCachedRoutes(name, label) {
+        if (routeCache.has(name)) return routeCache.get(name);
+        const built = window.D2D_BUILD_ROUTES(name, label || `${name}エリア`);
+        if (built) routeCache.set(name, built);
+        return built;
+      }
 
       const frag = document.createDocumentFragment();
       for (const name of window.D2D_GRAPH.names) {
@@ -559,7 +634,7 @@
         currentDest = name;
         destInput.value = name;
         expandedName = null;
-        const built = window.D2D_BUILD_ROUTES(name, `${name}エリア`);
+        const built = getCachedRoutes(name, `${name}エリア`);
         currentStations = built ? built.stations : [];
         mapResetBtn.classList.add('hidden');
         updateMapPinInfo();
@@ -571,6 +646,26 @@
             map.setView(window.D2D_GRAPH.coords[idx], map.getZoom(), { animate: true });
           }
         }
+      }
+
+      function setDestinationB(name) {
+        const trimmed = (name || '').trim();
+        if (!trimmed) {
+          currentDestB = '';
+          destInputB.value = '';
+          stationsBMap = new Map();
+          renderAll();
+          return;
+        }
+        if (!window.D2D_GRAPH.names.includes(trimmed)) return;
+        currentDestB = trimmed;
+        destInputB.value = trimmed;
+        const built = getCachedRoutes(trimmed, `${trimmed}エリア`);
+        stationsBMap = new Map();
+        if (built) {
+          for (const s of built.stations) stationsBMap.set(s.name, s);
+        }
+        renderAll();
       }
 
       function setCustomPin(lat, lng) {
@@ -585,7 +680,7 @@
         // 最寄り3駅それぞれのルート結果をマージし、各地点からの最速駅を採用
         const bestByName = new Map();
         for (const ns of nearest) {
-          const built = window.D2D_BUILD_ROUTES(ns.name, '指定地点');
+          const built = getCachedRoutes(ns.name, '指定地点');
           if (!built) continue;
           for (const s of built.stations) {
             const isDirectWalk = s.name === ns.name && s.ride === 0;
@@ -647,6 +742,8 @@
         const walkMin = Number(walkMinEl.value) || 0;
         const officeTotal = Number(officeTotalEl.value) || 0;
         const modeFactor = MODE_MULT[stationModeEl.value] || 1.0;
+        const sortMode = sortModeEl.value || 'time';
+        const terrainFilter = terrainFilterEl.value || 'all';
         const maxMin = Number(maxMinEl.value) || 0;
         const directOnly = directOnlyEl.checked;
         const kw = queryEl.value.trim();
@@ -655,41 +752,88 @@
         const pinEvDelta = customPin && customPin.nearest.length
           ? Math.max(0, officeTotal - customPin.nearest[0].walkMin)
           : 0;
+        const hasB = Boolean(currentDestB && stationsBMap.size > 0);
 
-        if (customPin) {
-          formulaBarEl.innerHTML = `現在の前提（地図指定地点・最寄り3駅統合）：自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ 駅構内（×${modeFactor}）・発車待ち ＋ 電車/乗換 ＋ 最寄り駅徒歩（＋EV補正 ${pinEvDelta.toFixed(1)}分）`;
-        } else {
-          formulaBarEl.innerHTML = `現在の前提：自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ 駅構内（×${modeFactor}）・発車待ち ＋ 電車/乗換 ＋ 到着後・EV <strong>${officeTotal}分</strong>`;
-        }
+        const destNote = hasB
+          ? `2拠点比較（A: ${escapeHtml(currentDest)}${customPin ? '付近' : ''} / B: ${escapeHtml(currentDestB)}）・`
+          : customPin
+            ? '地図指定地点・最寄り3駅統合・'
+            : '';
+        formulaBarEl.innerHTML = `現在の前提（${destNote}自宅出る <strong>${homeExit}分</strong> ＋ 駅徒歩 <strong>${walkMin}分</strong> ＋ 信号推定 <strong>${sigDelay.toFixed(1)}分</strong> ＋ 駅構内（×${modeFactor}）・発車待ち ＋ 電車/乗換 ＋ 到着後・EV <strong>${officeTotal}分</strong>）`;
+
+        const calcLeg = (s, targetName, isPinLeg) => {
+          const isDirectWalk = s.name === targetName && s.ride === 0;
+          const e2pAdj = isDirectWalk ? 0 : s.e2p * modeFactor;
+          const xferAdj = isDirectWalk ? 0 : s.xferMin * (s.xfer > 0 ? modeFactor : 1);
+          const rawArr = isPinLeg && s.arrWalkMin != null ? s.arrWalkMin + pinEvDelta : officeTotal;
+          const arrOffice = isDirectWalk ? (isPinLeg ? rawArr : 1.5 + Math.min(4, rawArr)) : rawArr;
+          const total =
+            homeExit + walkMin + sigDelay + e2pAdj + (isDirectWalk ? 0 : s.wait) + s.ride + xferAdj + arrOffice;
+          return {
+            e2pAdj,
+            xferAdj,
+            arrOffice,
+            total: Math.round(total * 10) / 10,
+          };
+        };
 
         return currentStations
           .map((s) => {
-            const arrTargetName = s.arrStationName || currentDest;
-            const isDirectWalk = s.name === arrTargetName && s.ride === 0;
-            const e2pAdj = isDirectWalk ? 0 : s.e2p * modeFactor;
-            const xferAdj = isDirectWalk ? 0 : s.xferMin * (s.xfer > 0 ? modeFactor : 1);
-            const rawArr = customPin && s.arrWalkMin != null ? s.arrWalkMin + pinEvDelta : officeTotal;
-            const arrOffice = isDirectWalk ? (customPin ? rawArr : 1.5 + Math.min(4, rawArr)) : rawArr;
-            const total =
-              homeExit + walkMin + sigDelay + e2pAdj + (isDirectWalk ? 0 : s.wait) + s.ride + xferAdj + arrOffice;
+            const legA = calcLeg(s, s.arrStationName || currentDest, Boolean(customPin));
+            let totalB = null;
+            let xferB = 0;
+            let avgAB = null;
+            let maxAB = null;
+            if (hasB) {
+              const sb = stationsBMap.get(s.name);
+              if (sb) {
+                const legB = calcLeg(sb, currentDestB, false);
+                totalB = legB.total;
+                xferB = sb.xfer;
+                avgAB = Math.round(((legA.total + totalB) / 2) * 10) / 10;
+                maxAB = Math.round(Math.max(legA.total, totalB) * 10) / 10;
+              }
+            }
+            const displayMin = hasB && maxAB != null
+              ? (sortMode === 'maxAB' ? maxAB : avgAB)
+              : legA.total;
+            const comfortScore = hasB && avgAB != null
+              ? avgAB + (s.xfer + xferB) * 2
+              : legA.total + s.xfer * 4;
             return {
               ...s,
               homeExit,
               walkMin,
               sigDelay,
-              e2pAdj,
-              xferAdj,
-              arrOffice,
-              total: Math.round(total * 10) / 10,
+              e2pAdj: legA.e2pAdj,
+              xferAdj: legA.xferAdj,
+              arrOffice: legA.arrOffice,
+              total: legA.total,
+              totalB,
+              xferB,
+              avgAB,
+              maxAB,
+              displayMin,
+              comfortScore,
             };
           })
           .filter((r) => {
-            if (maxMin > 0 && r.total > maxMin) return false;
-            if (directOnly && r.xfer > 0) return false;
+            if (maxMin > 0 && r.displayMin > maxMin) return false;
+            if (directOnly && (r.xfer > 0 || (hasB && r.xferB > 0))) return false;
+            if (terrainFilter !== 'all') {
+              const od = openDataStations && openDataStations[r.name];
+              const terr = od && od.terrain;
+              if (terrainFilter === 'high' && terr !== '高台') return false;
+              if (terrainFilter === 'notLow' && terr !== '標準' && terr !== '高台') return false;
+            }
             if (kw && !r.name.includes(kw) && !r.route.includes(kw)) return false;
             return true;
           })
-          .sort((a, b) => a.total - b.total);
+          .sort((a, b) => {
+            if (sortMode === 'comfort') return a.comfortScore - b.comfortScore || a.displayMin - b.displayMin;
+            if (sortMode === 'maxAB' && hasB) return (a.maxAB ?? a.total) - (b.maxAB ?? b.total) || (a.avgAB ?? a.total) - (b.avgAB ?? b.total);
+            return a.displayMin - b.displayMin || a.total - b.total;
+          });
       }
 
       function renderTable(rows) {
@@ -705,14 +849,17 @@
             const detail = isOpen
               ? `<tr class="detail-row"><td colspan="6">${buildBreakdownHtml(r)}</td></tr>`
               : '';
+            const dualTag = r.totalB != null
+              ? `<span class="dual-tag">A: ${Math.round(r.total)}分 / B: ${Math.round(r.totalB)}分</span>`
+              : '';
             return `
               <tr class="data-row" data-name="${escapeHtml(r.name)}">
-                <td><span class="min-badge ${bandClass(r.total)}">${Math.round(r.total)}分</span></td>
+                <td><span class="min-badge ${bandClass(r.displayMin)}">${Math.round(r.displayMin)}分</span>${dualTag}</td>
                 <td><strong>${escapeHtml(r.name)}</strong></td>
                 <td>${escapeHtml(r.route)}${r.directAlt ? `<span class="alt">直通0回あり: ${escapeHtml(r.directAlt.route)}（+${r.directAlt.extraMin}分）</span>` : ''}</td>
                 <td>${r.xfer === 0 ? '直通0回' : `${r.xfer}回`}</td>
                 <td>${r.ride}分</td>
-                <td><a class="link-btn" href="simulator.html?newMin=${Math.round(r.total)}" onclick="event.stopPropagation()">損得試算 →</a></td>
+                <td><a class="link-btn" href="simulator.html?newMin=${Math.round(r.displayMin)}" onclick="event.stopPropagation()">損得試算 →</a></td>
               </tr>
               ${detail}
             `;
@@ -751,14 +898,17 @@
 
         for (const r of rows) {
           if (r.lat == null || r.lng == null) continue;
-          const band = bandClass(r.total);
+          const band = bandClass(r.displayMin);
           const color = BAND_COLORS[band];
           const xferText = r.xfer === 0 ? '直通0回' : `乗換${r.xfer}回`;
+          const dualHtml = r.totalB != null
+            ? `<div style="font-size:11.5px;color:#334155;font-weight:600;">A(${escapeHtml(currentDest)}): ${Math.round(r.total)}分 / B(${escapeHtml(currentDestB)}): ${Math.round(r.totalB)}分</div>`
+            : '';
           const altHtml = r.directAlt
             ? `<div style="font-size:11px;color:#0369a1;margin-top:2px;">直通0回あり: ${escapeHtml(r.directAlt.route)}（+${r.directAlt.extraMin}分）</div>`
             : '';
           const marker = L.circleMarker([r.lat, r.lng], {
-            radius: r.total <= 30 ? 7.5 : 6.5,
+            radius: r.displayMin <= 30 ? 7.5 : 6.5,
             fillColor: color,
             color: '#fff',
             weight: 1.5,
@@ -767,21 +917,22 @@
           marker.bindPopup(`
             <div style="font-size:13px;line-height:1.5;min-width:190px;">
               <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-bottom:4px;">
-                <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:${color};color:#fff;font-weight:800;font-size:12px;">${Math.round(r.total)}分</span>
+                <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:${color};color:#fff;font-weight:800;font-size:12px;">${Math.round(r.displayMin)}分</span>
                 <strong>${escapeHtml(r.name)}駅</strong>${formatElevTag(r.name)}
               </div>
+              ${dualHtml}
               <div style="font-size:12px;color:#334155;">${escapeHtml(r.route)}</div>
               <div style="font-size:11.5px;color:#64748b;">${xferText} / 乗車${r.ride}分</div>
               ${altHtml}
               <div style="margin-top:6px;">
-                <a href="simulator.html?newMin=${Math.round(r.total)}" style="color:#0f62fe;font-weight:700;text-decoration:none;">損得試算 →</a>
+                <a href="simulator.html?newMin=${Math.round(r.displayMin)}" style="color:#0f62fe;font-weight:700;text-decoration:none;">損得試算 →</a>
               </div>
             </div>
           `);
           marker.addTo(markersLayer);
         }
 
-        // 目的地ピン
+        // 目的地ピン（A）
         let pinLatLng = null;
         let pinLabel = '';
         if (customPin) {
@@ -792,7 +943,7 @@
           const idx = g.names.indexOf(currentDest);
           if (idx >= 0) {
             pinLatLng = g.coords[idx];
-            pinLabel = `目的地: ${currentDest}駅`;
+            pinLabel = `目的地A: ${currentDest}駅`;
           }
         }
         if (pinLatLng) {
@@ -803,13 +954,83 @@
             destMarker = L.marker(pinLatLng, { icon, zIndexOffset: 1000 }).bindTooltip(pinLabel).addTo(map);
           }
         }
+
+        // 目的地ピン（B・任意）
+        if (currentDestB) {
+          const g = window.D2D_GRAPH;
+          const idxB = g.names.indexOf(currentDestB);
+          if (idxB >= 0) {
+            const iconB = L.divIcon({ className: '', html: '<div class="dest-pin-icon-b"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+            if (destMarkerB) {
+              destMarkerB.setLatLng(g.coords[idxB]).bindTooltip(`目的地B: ${currentDestB}駅`);
+            } else {
+              destMarkerB = L.marker(g.coords[idxB], { icon: iconB, zIndexOffset: 999 }).bindTooltip(`目的地B: ${currentDestB}駅`).addTo(map);
+            }
+          }
+        } else if (destMarkerB) {
+          map.removeLayer(destMarkerB);
+          destMarkerB = null;
+        }
       }
 
       function renderAll() {
         const rows = computeFilteredRows();
+        lastRows = rows;
         countLabelEl.textContent = `${rows.length} / ${currentStations.length}駅 表示`;
         renderTable(rows);
         renderMap(rows);
+      }
+
+      function buildShareParams() {
+        const p = new URLSearchParams();
+        if (currentDest) p.set('to', currentDest);
+        if (currentDestB) p.set('toB', currentDestB);
+        p.set('walk', walkMinEl.value || '6');
+        p.set('sort', sortModeEl.value || 'time');
+        p.set('max', maxMinEl.value || '40');
+        p.set('direct', directOnlyEl.checked ? '1' : '0');
+        if (terrainFilterEl.value !== 'all') p.set('terrain', terrainFilterEl.value);
+        p.set('view', currentView);
+        return p;
+      }
+
+      async function copyTextWithFeedback(btn, text, origLabel) {
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'コピーしました！';
+          setTimeout(() => { btn.textContent = origLabel; }, 1600);
+        } catch {
+          window.prompt('コピーしてご利用ください', text);
+        }
+      }
+
+      function handleCopyAi() {
+        const top = lastRows.slice(0, 15);
+        const sortLabel = sortModeEl.options[sortModeEl.selectedIndex]?.textContent || '';
+        const terrLabel = terrainFilterEl.options[terrainFilterEl.selectedIndex]?.textContent || '';
+        const header = [
+          '以下の実質ドアトゥドア時間の比較結果をもとに、住みやすさ・家賃相場感・通勤ストレスの観点でおすすめの駅を3〜5駅ピックアップし、比較アドバイスをください。',
+          `【条件】目的地A: ${currentDest}${customPin ? '付近(地図指定)' : ''}${currentDestB ? ` / 目的地B: ${currentDestB}` : ''} / 自宅出る${homeExitEl.value}分 / 駅徒歩${walkMinEl.value}分 / 到着後+EV${officeTotalEl.value}分 / 並び替え: ${sortLabel} / 地形: ${terrLabel}`,
+          '【上位候補駅】',
+        ];
+        const lines = top.map((r, i) => {
+          const dual = r.totalB != null ? ` (A:${Math.round(r.total)}分 / B:${Math.round(r.totalB)}分)` : '';
+          const od = openDataStations && openDataStations[r.name];
+          const elev = od && typeof od.elevM === 'number' ? ` [${od.terrain || '標準'} ${od.elevM.toFixed(1)}m]` : '';
+          return `${i + 1}. ${r.name}駅: ${Math.round(r.displayMin)}分${dual} / 乗換${r.xfer}回 / 乗車${r.ride}分${elev} / ${r.route}`;
+        });
+        copyTextWithFeedback(copyAiBtn, header.concat(lines).join('\n'), '上位15駅をAI相談用にコピー');
+      }
+
+      function handleCopyUrl() {
+        const params = buildShareParams();
+        const url = `${location.origin}${location.pathname}?${params.toString()}`;
+        try {
+          history.replaceState(null, '', `?${params.toString()}`);
+        } catch {
+          // file:// 等では無視
+        }
+        copyTextWithFeedback(copyUrlBtn, url, '条件URLをコピー');
       }
 
       function setView(view) {
@@ -833,16 +1054,35 @@
 
       viewListBtn.addEventListener('click', () => setView('list'));
       viewMapBtn.addEventListener('click', () => setView('map'));
+      copyAiBtn.addEventListener('click', handleCopyAi);
+      copyUrlBtn.addEventListener('click', handleCopyUrl);
       mapResetBtn.addEventListener('click', () => {
         const fallback = customPin && customPin.nearest.length ? customPin.nearest[0].name : currentDest;
         setDestination(fallback);
       });
 
-      [destInput].forEach((el) => el.addEventListener('change', () => setDestination(el.value.trim())));
+      destInput.addEventListener('change', () => setDestination(destInput.value.trim()));
+      destInputB.addEventListener('change', () => setDestinationB(destInputB.value));
+      destInputB.addEventListener('input', () => {
+        if (!destInputB.value.trim() && currentDestB) setDestinationB('');
+      });
       [homeExitEl, walkMinEl, officeTotalEl, queryEl].forEach((el) => el.addEventListener('input', renderAll));
-      [stationModeEl, maxMinEl, directOnlyEl].forEach((el) => el.addEventListener('change', renderAll));
+      [stationModeEl, sortModeEl, terrainFilterEl, maxMinEl, directOnlyEl].forEach((el) => el.addEventListener('change', renderAll));
 
-      setDestination(new URLSearchParams(location.search).get('to') || '東京');
+      const initParams = new URLSearchParams(location.search);
+      if (initParams.has('walk')) walkMinEl.value = initParams.get('walk');
+      if (initParams.has('sort') && ['time', 'comfort', 'maxAB'].includes(initParams.get('sort'))) {
+        sortModeEl.value = initParams.get('sort');
+      }
+      if (initParams.has('max')) maxMinEl.value = initParams.get('max');
+      if (initParams.get('direct') === '1') directOnlyEl.checked = true;
+      if (initParams.has('terrain') && ['all', 'high', 'notLow'].includes(initParams.get('terrain'))) {
+        terrainFilterEl.value = initParams.get('terrain');
+      }
+
+      setDestination(initParams.get('to') || '東京');
+      if (initParams.has('toB')) setDestinationB(initParams.get('toB'));
+      if (initParams.get('view') === 'map') setView('map');
       loadOpenData();
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     </script>
