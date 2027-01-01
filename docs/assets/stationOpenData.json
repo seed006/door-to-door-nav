@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T02:39:22Z",
+  "updatedAt": "2027-01-01T23:08:32Z",
   "sources": [
     "国土地理院 標高API (https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php)"
   ],
@@ -678,6 +678,606 @@
       "elevM": 6.3,
       "elevSrc": "1m（レーザ）",
       "terrain": "標準"
+    },
+    "六本木": {
+      "elevM": 31.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "青山一丁目": {
+      "elevM": 32.2,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "国立競技場": {
+      "elevM": 29.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "都庁前": {
+      "elevM": 33.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "西新宿五丁目": {
+      "elevM": 28.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "中野坂上": {
+      "elevM": 33.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "中井": {
+      "elevM": 21.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "落合南長崎": {
+      "elevM": 33.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "新江古田": {
+      "elevM": 38.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "練馬": {
+      "elevM": 39.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "豊島園": {
+      "elevM": 40.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "練馬春日町": {
+      "elevM": 38.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "光が丘": {
+      "elevM": 36.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "白金台": {
+      "elevM": 30.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "白金高輪": {
+      "elevM": 10.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "芝公園": {
+      "elevM": 3.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "御成門": {
+      "elevM": 3.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "内幸町": {
+      "elevM": 2.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "日比谷": {
+      "elevM": 2.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "大手町": {
+      "elevM": 2.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "神保町": {
+      "elevM": 3.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "白山": {
+      "elevM": 13.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "千石": {
+      "elevM": 23.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "西巣鴨": {
+      "elevM": 26.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "新板橋": {
+      "elevM": 28.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "板橋区役所前": {
+      "elevM": 28.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "板橋本町": {
+      "elevM": 26.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "本蓮沼": {
+      "elevM": 22.2,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "志村坂上": {
+      "elevM": 23.2,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "志村三丁目": {
+      "elevM": 4.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "蓮根": {
+      "elevM": 2.7,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "西台": {
+      "elevM": 3.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "高島平": {
+      "elevM": 3.2,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "新高島平": {
+      "elevM": 3.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "西高島平": {
+      "elevM": 5.2,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "新宿三丁目": {
+      "elevM": 36.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "曙橋": {
+      "elevM": 19.7,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "九段下": {
+      "elevM": 4.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "小川町": {
+      "elevM": 4.7,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "岩本町": {
+      "elevM": 3.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "馬喰横山": {
+      "elevM": 4.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "浜町": {
+      "elevM": 1.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "菊川": {
+      "elevM": 0.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "住吉": {
+      "elevM": 0.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "西大島": {
+      "elevM": -1.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "大島": {
+      "elevM": -2.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "東大島": {
+      "elevM": -1.7,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "船堀": {
+      "elevM": -1.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "一之江": {
+      "elevM": 1.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "瑞江": {
+      "elevM": 1.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "篠崎": {
+      "elevM": 1.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "表参道": {
+      "elevM": 33.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "外苑前": {
+      "elevM": 32.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "赤坂見附": {
+      "elevM": 8.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "溜池山王": {
+      "elevM": 9.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "虎ノ門": {
+      "elevM": 6.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "銀座": {
+      "elevM": 3.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "京橋": {
+      "elevM": 4.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "三越前": {
+      "elevM": 4.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "末広町": {
+      "elevM": 3.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "上野広小路": {
+      "elevM": 4.2,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "稲荷町": {
+      "elevM": 1.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "田原町": {
+      "elevM": 2.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "新大塚": {
+      "elevM": 25.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "茗荷谷": {
+      "elevM": 26.7,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "後楽園": {
+      "elevM": 7.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "淡路町": {
+      "elevM": 4.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "霞ケ関": {
+      "elevM": 7.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "国会議事堂前": {
+      "elevM": 25.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "四谷三丁目": {
+      "elevM": 34.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "新宿御苑前": {
+      "elevM": 34.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "西新宿": {
+      "elevM": 37.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "新中野": {
+      "elevM": 37.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "東高円寺": {
+      "elevM": 39.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "新高円寺": {
+      "elevM": 43.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "南阿佐ヶ谷": {
+      "elevM": 44.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "中野新橋": {
+      "elevM": 28.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "中野富士見町": {
+      "elevM": 29.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "方南町": {
+      "elevM": 39.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "南千住": {
+      "elevM": 1.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "三ノ輪": {
+      "elevM": 3.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "入谷": {
+      "elevM": 2.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "仲御徒町": {
+      "elevM": 2.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "小伝馬町": {
+      "elevM": 4.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "茅場町": {
+      "elevM": 2.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "築地": {
+      "elevM": 1.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "虎ノ門ヒルズ": {
+      "elevM": 5.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "神谷町": {
+      "elevM": 8.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "広尾": {
+      "elevM": 10.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "中目黒": {
+      "elevM": 9.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "落合": {
+      "elevM": 30.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "早稲田": {
+      "elevM": 14.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "神楽坂": {
+      "elevM": 24.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "竹橋": {
+      "elevM": 4.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "木場": {
+      "elevM": -0.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "東陽町": {
+      "elevM": -0.8,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "南砂町": {
+      "elevM": 0.7,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "西葛西": {
+      "elevM": -0.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "葛西": {
+      "elevM": 0.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "浦安": {
+      "elevM": 0.9,
+      "elevSrc": "5m（レーザ）",
+      "terrain": "低地"
+    },
+    "南行徳": {
+      "elevM": 0.7,
+      "elevSrc": "5m（レーザ）",
+      "terrain": "低地"
+    },
+    "行徳": {
+      "elevM": 0.6,
+      "elevSrc": "5m（レーザ）",
+      "terrain": "低地"
+    },
+    "妙典": {
+      "elevM": 1.0,
+      "elevSrc": "5m（レーザ）",
+      "terrain": "低地"
+    },
+    "原木中山": {
+      "elevM": 1.2,
+      "elevSrc": "5m（レーザ）",
+      "terrain": "低地"
+    },
+    "北綾瀬": {
+      "elevM": 0.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "町屋": {
+      "elevM": 1.9,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "千駄木": {
+      "elevM": 6.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "根津": {
+      "elevM": 5.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "湯島": {
+      "elevM": 5.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "新御茶ノ水": {
+      "elevM": 15.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "二重橋前": {
+      "elevM": 2.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "低地"
+    },
+    "赤坂": {
+      "elevM": 8.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "標準"
+    },
+    "乃木坂": {
+      "elevM": 31.3,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "明治神宮前": {
+      "elevM": 27.6,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "代々木公園": {
+      "elevM": 21.2,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "代々木上原": {
+      "elevM": 29.1,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "和光市": {
+      "elevM": 32.5,
+      "elevSrc": "5m（レーザ）",
+      "terrain": "高台"
+    },
+    "地下鉄成増": {
+      "elevM": 32.4,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "地下鉄赤塚": {
+      "elevM": 34.5,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
+    },
+    "平和台": {
+      "elevM": 35.0,
+      "elevSrc": "1m（レーザ）",
+      "terrain": "高台"
     }
   }
 }
