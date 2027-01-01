@@ -3,31 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>引越し・新生活チェックリスト | Door-to-Door 賃貸ナビ</title>
+    <title>一人暮らしの引越しやることチェックリスト（入居前・時期別） | Door-to-Door 賃貸ナビ</title>
     <meta
       name="description"
-      content="引っ越すべきか決めたあとに見落とさないための、光回線・家具家電レンタル・電力/ガス・引越し見積もりのチェックリスト。"
+      content="一人暮らしの引越し・入居前に必要な手続きを時期別（1か月前／2〜4週間前／1週間前／入居後）に整理。見積もり・光熱費・光回線・家具家電のレンタルvs購入比較・トランクルーム・行政手続きまで。"
     />
+    <meta name="theme-color" content="#0f62fe" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="canonical" href="https://seed006.github.io/door-to-door-nav/checklist.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="引越し・新生活チェックリスト | Door-to-Door 賃貸ナビ" />
-    <meta property="og:description" content="引っ越すべきか決めたあとに見落とさないための、光回線・家具家電レンタル・電力/ガス・引越し見積もりのチェックリスト。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="一人暮らしの引越しやることチェックリスト（入居前・時期別） | Door-to-Door 賃貸ナビ" />
+    <meta property="og:description" content="入居前にやるべき手続きを時期別・必須度別に整理。家具家電レンタルと購入の損得比較表、行政手続きまで1ページで確認できます。" />
     <meta property="og:url" content="https://seed006.github.io/door-to-door-nav/checklist.html" />
     <meta property="og:image" content="https://seed006.github.io/door-to-door-nav/assets/ogp.png" />
     <meta property="og:site_name" content="Door-to-Door 賃貸ナビ" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "トップ",
+            "item": "https://seed006.github.io/door-to-door-nav/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "引越し・新生活チェックリスト",
+            "item": "https://seed006.github.io/door-to-door-nav/checklist.html"
+          }
+        ]
+      }
+    </script>
     <style>
       :root {
-        --bg: #f8fafc;
+        --bg: #fafafa;
         --surface: #ffffff;
-        --text: #0f172a;
-        --muted: #475569;
-        --border: #e2e8f0;
+        --text: #18181b;
+        --muted: #52525b;
+        --border: #e4e4e7;
         --primary: #0f62fe;
       }
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
+      html, body { max-width: 100%; overflow-x: hidden; }
       body {
         margin: 0;
         font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif;
@@ -35,100 +56,176 @@
         color: var(--text);
         line-height: 1.7;
       }
-      .wrap {
-        max-width: 820px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
       header {
         background: var(--surface);
         border-bottom: 1px solid var(--border);
         padding: 14px 0;
       }
-      .nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .nav a {
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 13px;
-        margin-left: 14px;
-      }
-      .brand {
-        font-weight: 800;
-        color: var(--text) !important;
-        margin-left: 0 !important;
-      }
-      main {
-        padding: 36px 0 48px;
-      }
+      .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
+      .brand { font-weight: 800; color: var(--text); text-decoration: none; font-size: 15px; }
+      nav { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+      nav a { color: var(--muted); text-decoration: none; font-size: 12.5px; white-space: nowrap; }
+      nav a.active { color: var(--primary); font-weight: 700; }
+
+      main { padding: 24px 0 48px; }
+      .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+      .breadcrumb a { color: var(--muted); text-decoration: none; }
+      .breadcrumb a:hover { text-decoration: underline; }
       .pr-note {
         display: inline-block;
         font-size: 11px;
-        font-weight: 700;
-        color: #475569;
-        background: #e2e8f0;
+        color: #52525b;
+        background: #f4f4f5;
+        border: 1px solid var(--border);
         padding: 2px 8px;
         border-radius: 999px;
         margin-bottom: 10px;
       }
-      h1 {
-        margin: 0 0 10px;
-        font-size: clamp(22px, 3.6vw, 30px);
+      h1 { margin: 0 0 8px; font-size: clamp(22px, 3.8vw, 30px); letter-spacing: -0.02em; }
+      .lead { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+
+      /* 時期別タイムライン */
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 20px;
       }
-      .lead {
-        margin: 0 0 24px;
-        font-size: 14px;
+      .tl-item {
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-size: 12px;
+      }
+      .tl-item strong { display: block; color: var(--primary); font-size: 12px; margin-bottom: 2px; }
+      .tl-item span { color: var(--muted); font-size: 11px; }
+      .progress-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
         color: var(--muted);
+        margin-bottom: 14px;
       }
+      .progress-bar {
+        flex: 1;
+        height: 6px;
+        background: #e4e4e7;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 0 12px;
+      }
+      .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s ease; }
+
       .card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: 10px;
         padding: 20px 22px;
         margin-bottom: 16px;
       }
-      .card h2 {
-        margin: 0 0 8px;
-        font-size: 17px;
+      .sec-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        font-size: 11px;
+        margin-bottom: 6px;
       }
-      .card p {
-        margin: 0 0 10px;
-        font-size: 13.5px;
-        color: var(--muted);
+      .meta-chip {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #f4f4f5;
+        color: #3f3f46;
+        border: 1px solid var(--border);
+        font-weight: 600;
       }
-      .card ul {
-        margin: 6px 0 12px;
-        padding-left: 20px;
-        font-size: 13.5px;
-        color: #334155;
+      .meta-chip.must { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+      .meta-chip.opt { background: #f4f4f5; color: #52525b; }
+      .card h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+      .card p { margin: 0 0 10px; font-size: 13.5px; color: #3f3f46; }
+      .risk-note {
+        font-size: 12.5px;
+        color: #52525b;
+        background: #fafafa;
+        border-left: 3px solid #d4d4d8;
+        padding: 8px 12px;
+        margin: 10px 0 12px;
       }
-      .ad-slot {
-        margin-top: 10px;
+      .check-list { list-style: none; padding: 0; margin: 10px 0 14px; }
+      .check-list li { margin-bottom: 7px; font-size: 13.5px; color: #27272a; }
+      .check-list label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+      .check-list input[type='checkbox'] { margin-top: 4px; width: 15px; height: 15px; accent-color: var(--primary); flex-shrink: 0; }
+      .check-list input:checked + span { color: #71717a; text-decoration: line-through; }
+
+      .compare-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0 14px; }
+      .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+      .compare-table th { background: #f4f4f5; font-weight: 700; color: #27272a; }
+
+      .pr-block {
+        margin-top: 12px;
         padding: 12px 14px;
         border-radius: 8px;
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
-        font-size: 13px;
-        color: #0f172a;
+        background: #fafafa;
+        border: 1px solid var(--border);
       }
-      .ad-slot a {
-        color: #0f62fe;
+      .pr-label {
+        display: inline-block;
+        font-size: 10px;
         font-weight: 700;
-        text-decoration: none;
+        color: #52525b;
+        border: 1px solid #d4d4d8;
+        background: #fff;
+        padding: 1px 6px;
+        border-radius: 4px;
+        margin-bottom: 6px;
       }
-      .ad-slot a:hover {
-        text-decoration: underline;
+      .pr-text { font-size: 13px; line-height: 1.65; word-break: break-word; overflow-wrap: anywhere; }
+      .pr-text a { color: var(--primary); font-weight: 700; text-decoration: none; }
+      .pr-text a:hover { text-decoration: underline; }
+      .pr-sub { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+      .ad-item { padding: 6px 0; }
+      .ad-item + .ad-item { border-top: 1px dashed var(--border); margin-top: 6px; padding-top: 8px; }
+
+      .ad-banner-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 300px));
+        justify-content: center;
+        gap: 12px;
+        margin-top: 10px;
       }
-      .ad-item {
-        padding: 8px 0;
+      .ad-banner-grid > div { text-align: center; }
+      .ad-banner-grid img:not([width="1"]),
+      .d2d-mobile-banner img:not([width="1"]) {
+        max-width: 100%;
+        height: auto !important;
+        border-radius: 6px;
+        display: block;
+        margin: 0 auto;
       }
-      .ad-item + .ad-item {
-        margin-top: 6px;
-        border-top: 1px dashed #cbd5e1;
-        padding-top: 10px;
+      .d2d-mobile-banner { display: none; text-align: center; margin: 10px auto 0; }
+
+      .d2d-side-ad { display: none; }
+      @media (min-width: 1260px) {
+        .d2d-side-ad { display: flex; flex-direction: column; gap: 10px; position: fixed; top: 84px; width: 180px; max-height: calc(100vh - 100px); overflow-y: auto; z-index: 20; }
+        .d2d-side-ad-left { left: 10px; }
+        .d2d-side-ad-right { right: 10px; }
+        .d2d-side-ad-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+        .d2d-side-ad-card img { max-width: 100%; height: auto; vertical-align: middle; }
+        .d2d-side-ad-label { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #f4f4f5; color: #52525b; border: 1px solid var(--border); font-size: 10px; font-weight: 700; margin-bottom: 6px; }
+      }
+      @media (max-width: 767px) {
+        .d2d-mobile-banner { display: block; }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding: 0 14px; }
+        .timeline { grid-template-columns: repeat(2, 1fr); }
+        .card { padding: 16px; }
+        .ad-banner-grid { grid-template-columns: minmax(0, 100%); }
       }
       footer {
         border-top: 1px solid var(--border);
@@ -137,82 +234,7 @@
         color: var(--muted);
         text-align: center;
       }
-      footer a {
-        color: var(--muted);
-        margin: 0 8px;
-      }
-      .ad-text-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 13px; line-height: 1.6; }
-      .ad-banner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 300px)); justify-content: center; gap: 14px; margin-top: 8px; }
-      .ad-banner-grid img { max-width: 100%; height: auto; vertical-align: middle; }
-      .d2d-banner-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 12px; }
-      .d2d-banner-row img { max-width: 100%; height: auto; vertical-align: middle; }
-      .d2d-mobile-banner { display: none; }
-      @media (max-width: 767px) {
-        .d2d-mobile-banner { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 14px auto; text-align: center; }
-        .d2d-mobile-banner img { max-width: 100%; height: auto; vertical-align: middle; }
-      }
-      .d2d-side-ad { display: none; }
-      @media (min-width: 1260px) {
-        .d2d-side-ad { display: flex; flex-direction: column; gap: 10px; position: fixed; top: 84px; width: 180px; max-height: calc(100vh - 100px); overflow-y: auto; z-index: 20; }
-        .d2d-side-ad-left { left: 10px; }
-        .d2d-side-ad-right { right: 10px; }
-        .d2d-side-ad-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px; font-size: 12px; line-height: 1.55; box-shadow: 0 2px 8px rgba(15,23,42,0.04); text-align: center; }
-        .d2d-side-ad-label { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 10px; font-weight: 700; margin-bottom: 6px; }
-        .d2d-side-ad-card img { max-width: 100%; height: auto; vertical-align: middle; }
-        .d2d-side-ad-card a { color: #0f62fe; text-decoration: none; font-weight: 600; }
-        .d2d-side-ad-card a:hover { text-decoration: underline; }
-      }
-    
-      /* === Mobile-first responsive fix (no A8 HTML modified) === */
-      html, body { max-width: 100%; overflow-x: hidden; }
-      header .wrap.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-      header nav { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
-      header nav a { margin-left: 0 !important; font-size: 12.5px; white-space: nowrap; }
-      .d2d-banner-row, .ad-banner-grid {
-        display: grid !important;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 300px)) !important;
-        justify-content: center !important;
-        gap: 12px !important;
-        width: 100% !important;
-      }
-      .d2d-banner-row > div, .ad-banner-grid > div {
-        width: 100%;
-        max-width: 300px;
-        margin: 0 auto;
-        text-align: center;
-      }
-      .d2d-banner-row img:not([width="1"]),
-      .ad-banner-grid img:not([width="1"]),
-      .d2d-mobile-banner img:not([width="1"]) {
-        max-width: 100% !important;
-        height: auto !important;
-        border-radius: 6px;
-        display: block;
-        margin: 0 auto;
-      }
-      .d2d-mobile-banner {
-        text-align: center;
-        padding: 6px 0;
-        width: 100%;
-        overflow: hidden;
-      }
-      .ad-text-list { word-break: break-word; overflow-wrap: anywhere; }
-      @media (max-width: 640px) {
-        .wrap { padding: 0 14px !important; width: 100% !important; }
-        .card, .panel, .result-card, .hero-card { padding: 14px !important; }
-        .howto { grid-template-columns: 1fr !important; }
-        .controls-grid { grid-template-columns: 1fr !important; }
-        .sub-controls { gap: 8px !important; }
-        .sub-controls label { font-size: 12px; }
-        .d2d-banner-row, .ad-banner-grid {
-          grid-template-columns: minmax(0, 100%) !important;
-        }
-        .ad-slot { padding: 10px !important; }
-        .ad-text-list { font-size: 12.5px; line-height: 1.65; }
-        #copyAiBtn, #copyUrlBtn { font-size: 12px; padding: 6px 10px; }
-        .preset-row { gap: 5px; }
-        .pill { padding: 4px 10px; font-size: 12px; }
-      }
+      footer a { color: var(--muted); margin: 0 8px; }
     </style>
   </head>
   <body>
@@ -224,30 +246,126 @@
           <a href="stations.html">駅ランキング</a>
           <a href="simulator.html">損得シミュレーター</a>
           <a href="extension.html">Chrome拡張機能</a>
-          <a href="checklist.html" style="color:#0f62fe;font-weight:700;">新生活チェック</a>
+          <a href="checklist.html" class="active">新生活チェック</a>
         </nav>
       </div>
     </header>
 
     <main class="wrap">
-      <span class="pr-note">※本ページはアフィリエイト広告（PR）を含みます</span>
-      <h1>引越し・新生活チェックリスト</h1>
+      <div class="breadcrumb">
+        <a href="index.html">トップ</a> &gt; <span>引越し・新生活チェックリスト</span>
+      </div>
+      <span class="pr-note">※本ページには一部アフィリエイト広告（PR）が含まれます</span>
+      <h1>一人暮らしの引越し・入居前チェックリスト</h1>
       <p class="lead">
-        引越しは「契約してから気づくコスト」が地味に効きます。先に知っておけば数万円〜十万円単位で差が出る項目だけを短くまとめました。
+        契約してから気づいて数万円単位で損をしやすい項目を、時期と必須度の順に整理しました。チェック状態はブラウザ内に自動保存されます。
       </p>
 
-      <section class="card">
-        <h2>1. 光回線・インターネット（入居2〜4週間前）</h2>
+      <div class="timeline" aria-label="時期別タイムライン">
+        <a class="tl-item" href="#sec-moving"><strong>1か月前〜</strong><span>引越し見積もり・予約</span></a>
+        <a class="tl-item" href="#sec-fiber"><strong>2〜4週間前</strong><span>光回線の工事枠確保</span></a>
+        <a class="tl-item" href="#sec-utility"><strong>1週間前</strong><span>電気・ガス・水道</span></a>
+        <a class="tl-item" href="#sec-admin"><strong>当日〜入居後</strong><span>転入届・郵便転送</span></a>
+      </div>
+
+      <div class="progress-row">
+        <span id="progressText">完了 0 / 0</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <button type="button" id="resetChecks" style="border:1px solid #d4d4d8;background:#fff;border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer;color:#52525b;">リセット</button>
+      </div>
+
+      <!-- 1. 引越し見積もり -->
+      <section class="card" id="sec-moving">
+        <div class="sec-meta">
+          <span class="meta-chip must">必須</span>
+          <span class="meta-chip">時期：1か月前〜（2〜4月はさらに早め）</span>
+          <span class="meta-chip">費用感：単身 3〜8万円（繁忙期は倍近く）</span>
+        </div>
+        <h2>1. 引越し見積もり・予約</h2>
         <p>
-          賃貸物件は「すでに設備導入済み」かどうかで開通工事の要否と待ち時間が変わります。在宅ワークがある場合は、入居日前に申し込んでおくと安心です。
+          同じ荷物量・距離でも、業者と時間帯で2〜4万円くらい変わることが珍しくありません。特に2〜4月は枠自体が埋まるため、退去日が決まった段階でまず複数社の見積もりを取るのが鉄則です。
         </p>
-        <ul>
-          <li>物件の対応回線（マンションタイプ / 戸建てタイプ / 10G対応）を確認</li>
-          <li>スマホセット割だけでなく「契約期間の縛りなし・月額のシンプルさ」も比較</li>
-          <li>今使っている回線の転用・事業者変更が対象か確認</li>
+        <div class="risk-note">
+          後回しにすると希望日に予約が取れず、家賃の二重払い（日割り1〜2万円〜）や割高プランを選ばざるを得なくなります。
+        </div>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check="mv1" /><span>引越し業者を2〜3社で相見積もりして日程・金額を確定する</span></label></li>
+          <li><label><input type="checkbox" data-check="mv2" /><span>現住居の退去立会い日程を管理会社と調整する</span></label></li>
+          <li><label><input type="checkbox" data-check="mv3" /><span>段ボール・梱包資材の手配と不用品処分の予約をする</span></label></li>
         </ul>
-        <div class="ad-slot" id="slot-fiber">
-          <div class="ad-text-list">
+        <div class="pr-block">
+          <span class="pr-label">PR</span>
+          <div class="pr-sub">都内・近郊の単身引越しなら、相見積もり先の候補としてチェックしておくと比較しやすいです。</div>
+          <div class="ad-banner-grid">
+            <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+50ZSOI+4HN6+TTDZ5" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261227865304&wid=001&eno=01&mid=s00000020949005008000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+50ZSOI+4HN6+TTDZ5" alt=""></div>
+          </div>
+          <div class="d2d-mobile-banner">
+            <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+50ZSOI+4HN6+TSQTT" rel="nofollow">
+<img border="0" width="320" height="50" alt="" src="https://www23.a8.net/svt/bgt?aid=261227865304&wid=001&eno=01&mid=s00000020949005005000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ0PL+50ZSOI+4HN6+TSQTT" alt=""></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 電気・ガス・水道 -->
+      <section class="card" id="sec-utility">
+        <div class="sec-meta">
+          <span class="meta-chip must">必須</span>
+          <span class="meta-chip">時期：入居1週間前まで</span>
+          <span class="meta-chip">費用感：月額 8,000〜15,000円目安</span>
+        </div>
+        <h2>2. 電気・ガス・水道の開始手続き</h2>
+        <p>
+          入居当日に電気・水が出ないと生活そのものが止まります。特に<strong>ガスは開栓の立会い予約が必要</strong>で、週末の枠はすぐ埋まるため最低1週間前に済ませておくのが安全です。
+        </p>
+        <div class="risk-note">
+          旧居の停止手続きを忘れると、住んでいない期間の基本料金を払い続けることになります。
+        </div>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check="ut1" /><span>新居の電気開始（＋旧居の停止）をWebで申し込む</span></label></li>
+          <li><label><input type="checkbox" data-check="ut2" /><span>ガスの開栓立会い予約を入れる（入居日当日か翌日が理想）</span></label></li>
+          <li><label><input type="checkbox" data-check="ut3" /><span>水道の使用開始・停止手続きを自治体の水道局サイトで済ませる</span></label></li>
+          <li><label><input type="checkbox" data-check="ut4" /><span>火災保険の契約内容・開始日を確認する</span></label></li>
+        </ul>
+        <div class="pr-block">
+          <span class="pr-label">PR</span>
+          <div class="pr-sub">電気は入居タイミングが料金プラン比較の一番楽な節目です（今の部屋のままでも見直し可能）。</div>
+          <div class="pr-text">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+54KEB6+2W92+1NJRXE" rel="nofollow">【エネピ】</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+54KEB6+2W92+1NJRXE" alt="">
+          </div>
+          <div class="ad-banner-grid">
+            <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+54KEB6+2W92+1NJZN5" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261227865310&wid=001&eno=01&mid=s00000013511010003000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BJ0PL+54KEB6+2W92+1NJZN5" alt=""></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 光回線 -->
+      <section class="card" id="sec-fiber">
+        <div class="sec-meta">
+          <span class="meta-chip must">必須（在宅勤務あり）</span>
+          <span class="meta-chip">時期：入居2〜4週間前</span>
+          <span class="meta-chip">費用感：月額 3,300〜4,800円目安</span>
+        </div>
+        <h2>3. 光回線・インターネット</h2>
+        <p>
+          光回線の工事予約は<strong>2〜4週間待ち</strong>が普通で、春先は1か月以上待つこともあります。在宅ワークがある場合は、入居日が決まった時点で物件の対応設備を確認して申し込んでおくべきです。
+        </p>
+        <div class="risk-note">
+          契約期間の縛りがあるプランを選ぶと、次の更新・引越しで違約金（1〜2万円）がかかることがあります。縛りなしプランを基準に比較するのが分かりやすいです。
+        </div>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check="fb1" /><span>物件の対応設備（マンションタイプ / 戸建て / 10G）を確認する</span></label></li>
+          <li><label><input type="checkbox" data-check="fb2" /><span>開通工事日または転用・事業者変更の手続きを予約する</span></label></li>
+          <li><label><input type="checkbox" data-check="fb3" /><span>ルーター（IPv6対応）の手配と旧居回線の解約手続き</span></label></li>
+        </ul>
+        <div class="pr-block">
+          <span class="pr-label">PR</span>
+          <div class="pr-sub">契約期間の縛り・違約金を避けたい場合の定番候補2つです。</div>
+          <div class="pr-text">
             <div class="ad-item">
               <a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CQFSKY+4SHG+5YJRM" rel="nofollow">複雑な条件なし！契約期間しばりなし光回線【おてがる光】</a>
 <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PJ+CQFSKY+4SHG+5YJRM" alt="">
@@ -268,34 +386,88 @@
         </div>
       </section>
 
-      <section class="card">
-        <h2>2. 家具・家電レンタル（初期費用を抑えたい人向け）</h2>
+      <!-- 4. 家具・家電（レンタル vs 購入） -->
+      <section class="card" id="sec-furniture">
+        <div class="sec-meta">
+          <span class="meta-chip opt">状況別</span>
+          <span class="meta-chip">時期：入居2週間前〜入居後</span>
+          <span class="meta-chip">損得ライン：滞在2年が分岐目安</span>
+        </div>
+        <h2>4. 家具・家電（レンタル vs 購入の損得比較）</h2>
         <p>
-          単身引越しや転勤の可能性がある場合、冷蔵庫・洗濯機・電子レンジ等を一式レンタルにすると、購入費用と将来の処分コストをまるごと圧縮できます。
+          買い直すか借りるかは、<strong>「その部屋に何年住む予定か」</strong>でほぼ決まります。処分費（リサイクル料金・粗大ゴミ）と次の引越し代増額まで含めて比べると後悔が減ります。
         </p>
-        <ul>
-          <li>滞在予定期間が1〜2年以内なら「買うより借りる」方が安いケースも多い</li>
-          <li>搬入・設置・故障交換が含まれているかを確認</li>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>レンタルが向いている人</th>
+              <th>購入が向いている人</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>滞在予定</td>
+              <td><strong>1〜2年以内</strong>（転勤・お試し）</td>
+              <td><strong>3年以上</strong>住む予定がある</td>
+            </tr>
+            <tr>
+              <td>初期費用</td>
+              <td>抑えやすい（月払い）</td>
+              <td>一式で 10〜25万円かかりやすい</td>
+            </tr>
+            <tr>
+              <td>処分・次の引越し</td>
+              <td>返却のみで手間・処分費なし</td>
+              <td>リサイクル料・輸送費が発生</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check="fn1" /><span>搬入経路（玄関・廊下・エレベーター幅）と冷蔵庫/洗濯機の寸法を測る</span></label></li>
+          <li><label><input type="checkbox" data-check="fn2" /><span>滞在年数に合わせて「借りる物 / 買う物」を分ける</span></label></li>
         </ul>
-        <div class="ad-slot" id="slot-rental">
-          <div class="ad-text-list">
-            <div class="ad-item">
-              <a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CLOBQQ+OE2+HVFKY" rel="nofollow">家電・家具レンタル専門サイト「かして！どっとこむ」。<br>
+        <div class="pr-block">
+          <span class="pr-label">PR：1〜2年以内の滞在ならレンタル</span>
+          <div class="pr-text">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CLOBQQ+OE2+HVFKY" rel="nofollow">家電・家具レンタル専門サイト「かして！どっとこむ」。<br>
 新品、中古商品それぞれ幅広く取り揃えております。<br>
 シングルからファミリーまでお気軽にご利用ください。</a>
 <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ0PJ+CLOBQQ+OE2+HVFKY" alt="">
-            </div>
           </div>
           <div class="ad-banner-grid">
             <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PJ+CLOBQQ+OE2+HY7W1" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261227863762&wid=001&eno=01&mid=s00000003161003015000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ0PJ+CLOBQQ+OE2+HY7W1" alt=""></div>
+          </div>
+        </div>
+        <div class="pr-block">
+          <span class="pr-label">PR：3年以上住む予定なら購入</span>
+          <div class="pr-sub">長く使うデスク・ソファ・収納は、購入の方がトータル単価が下がりやすいです。</div>
+          <div class="ad-banner-grid">
             <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+4T95TE+20EY+BXYE9" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www20.a8.net/svt/bgt?aid=261227865291&wid=001&eno=01&mid=s00000009385002006000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ0PL+4T95TE+20EY+BXYE9" alt=""></div>
             <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+4UG10Y+2E90+674EP" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261227865293&wid=001&eno=01&mid=s00000011178001041000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ0PL+4UG10Y+2E90+674EP" alt=""></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. トランクルーム -->
+      <section class="card" id="sec-storage">
+        <div class="sec-meta">
+          <span class="meta-chip opt">必要な人向け</span>
+          <span class="meta-chip">費用感：月額 3,000〜12,000円目安</span>
+        </div>
+        <h2>5. トランクルーム（一時保管・収納不足）</h2>
+        <p>
+          <strong>「退去日と入居日の間に空白がある」「駅近の狭い部屋に住みたいが、季節家電や趣味の荷物を捨てたくない」</strong>ときは、無理に1ランク広い部屋（家賃+1〜2万円）を借りるより、小さなトランクルームを組み合わせた方が安いケースがあります。
+        </p>
+        <div class="pr-block">
+          <span class="pr-label">PR</span>
+          <div class="ad-banner-grid">
             <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+4WTRG2+3YJ4+609HT" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=261227865297&wid=001&eno=01&mid=s00000018472001009000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+4WTRG2+3YJ4+609HT" alt=""></div>
@@ -303,36 +475,24 @@
         </div>
       </section>
 
-      <section class="card">
-        <h2>3. 引越し見積もり・電力/ガス（入居1〜2週間前）</h2>
-        <p>
-          「今の部屋と比べて本当に得か」を判断するうえで、引越し代と光熱費の切替条件は必ず確認しておきたいポイントです。
-        </p>
-        <ul>
-          <li>繁忙期（2〜4月）は相見積もりで料金差が大きく出やすい</li>
-          <li>電気・ガスの使用開始手続きは引越し日の数日前〜1週間前までに完了</li>
-        </ul>
-        <div class="ad-slot" id="slot-moving">
-          <div class="ad-text-list">
-            <div class="ad-item">
-              <a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+54KEB6+2W92+1NJRXE" rel="nofollow">【エネピ】</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+54KEB6+2W92+1NJRXE" alt="">
-            </div>
-          </div>
-          <div class="ad-banner-grid">
-            <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+50ZSOI+4HN6+TTDZ5" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261227865304&wid=001&eno=01&mid=s00000020949005008000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+50ZSOI+4HN6+TTDZ5" alt=""></div>
-            <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+54KEB6+2W92+1NJZN5" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261227865310&wid=001&eno=01&mid=s00000013511010003000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BJ0PL+54KEB6+2W92+1NJZN5" alt=""></div>
-          </div>
-          <div class="d2d-mobile-banner">
-            <span style="display:inline-block;padding:1px 6px;border-radius:999px;background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;font-size:10px;font-weight:700;">PR</span>
-            <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+50ZSOI+4HN6+TSQTT" rel="nofollow">
-<img border="0" width="320" height="50" alt="" src="https://www23.a8.net/svt/bgt?aid=261227865304&wid=001&eno=01&mid=s00000020949005005000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ0PL+50ZSOI+4HN6+TSQTT" alt=""></div>
-          </div>
+      <!-- 6. 行政・生活手続き（広告なし） -->
+      <section class="card" id="sec-admin">
+        <div class="sec-meta">
+          <span class="meta-chip must">必須</span>
+          <span class="meta-chip">時期：引越し前後〜14日以内</span>
+          <span class="meta-chip">費用：基本無料</span>
         </div>
+        <h2>6. 行政・住所変更手続き</h2>
+        <p>
+          転入届は原則として<strong>引越しから14日以内</strong>が期限です。郵便物の転送（e転居）だけはWebで5分で終わるので、引越し前に済ませておくと重要書類の取りこぼしを防げます。
+        </p>
+        <ul class="check-list">
+          <li><label><input type="checkbox" data-check="ad1" /><span>転出届を提出する（マイナンバーカードがあればオンライン可）</span></label></li>
+          <li><label><input type="checkbox" data-check="ad2" /><span>転入届を新住所の自治体へ提出する（14日以内）</span></label></li>
+          <li><label><input type="checkbox" data-check="ad3" /><span>日本郵便の「e転居」で1年間の転送設定をする</span></label></li>
+          <li><label><input type="checkbox" data-check="ad4" /><span>運転免許証・銀行・クレカ・勤務先・通販サイトの住所を変更する</span></label></li>
+          <li><label><input type="checkbox" data-check="ad5" /><span>入居日に室内写真を撮り、元の傷や汚れを記録しておく（退去時のトラブル防止）</span></label></li>
+        </ul>
       </section>
     </main>
 
@@ -352,12 +512,49 @@
 <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+4UG10Y+2E90+67JU9" alt=""></div>
       </div>
     </aside>
+
     <footer>
       <div class="wrap">
-        <a href="index.html">トップへ戻る</a> |
+        <a href="index.html">トップ</a> |
+        <a href="stations.html">駅ランキング</a> |
+        <a href="simulator.html">損得シミュレーター</a> |
+        <a href="extension.html">Chrome拡張機能</a> |
         <a href="privacy.html">プライバシーポリシー</a> |
         <a href="https://github.com/seed006/door-to-door-nav/issues" target="_blank" rel="noreferrer">お問い合わせ</a>
       </div>
     </footer>
+
+    <script>
+      const STORE_KEY = 'd2d-checklist-v1';
+      const boxes = [...document.querySelectorAll('input[type="checkbox"][data-check]')];
+      const textEl = document.getElementById('progressText');
+      const fillEl = document.getElementById('progressFill');
+
+      function loadChecks() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+          for (const b of boxes) b.checked = Boolean(saved[b.dataset.check]);
+        } catch {}
+      }
+      function updateProgress() {
+        const done = boxes.filter((b) => b.checked).length;
+        textEl.textContent = `完了 ${done} / ${boxes.length}`;
+        fillEl.style.width = boxes.length ? `${(done / boxes.length) * 100}%` : '0%';
+      }
+      function saveChecks() {
+        const state = {};
+        for (const b of boxes) if (b.checked) state[b.dataset.check] = 1;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+        updateProgress();
+      }
+      boxes.forEach((b) => b.addEventListener('change', saveChecks));
+      document.getElementById('resetChecks').addEventListener('click', () => {
+        boxes.forEach((b) => (b.checked = false));
+        saveChecks();
+      });
+      loadChecks();
+      updateProgress();
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    </script>
   </body>
 </html>

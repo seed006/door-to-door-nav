@@ -98,12 +98,18 @@
       .brand {
         font-weight: 800;
         font-size: 16px;
+        color: var(--text);
+        text-decoration: none;
       }
       .nav a {
         color: var(--muted);
         text-decoration: none;
         font-size: 13px;
         margin-left: 16px;
+      }
+      .nav a.active {
+        color: var(--primary);
+        font-weight: 700;
       }
       .hero {
         padding: 56px 0 40px;
@@ -160,6 +166,7 @@
         border-radius: 12px;
         padding: 20px;
       }
+      .card h2,
       .card h3 {
         margin: 0 0 8px;
         font-size: 16px;
@@ -285,13 +292,13 @@
   <body>
     <header>
       <div class="wrap nav">
-        <div class="brand">Door-to-Door 賃貸ナビ</div>
+        <a class="brand" href="index.html">Door-to-Door 賃貸ナビ</a>
         <nav>
+          <a href="index.html" class="active">トップ</a>
           <a href="stations.html">駅ランキング</a>
           <a href="simulator.html">損得シミュレーター</a>
           <a href="extension.html">Chrome拡張機能</a>
           <a href="checklist.html">新生活チェック</a>
-          <a href="privacy.html">プライバシーポリシー</a>
         </nav>
       </div>
     </header>
@@ -349,15 +356,15 @@
       <section id="features" class="section" style="padding:12px 0;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
           <div class="card" style="border-color:#e4e4e7;">
-            <h3>SUUMOをそのまま見る</h3>
+            <h2>SUUMOをそのまま見る</h2>
             <p>Chrome拡張機能を入れると、別サイトにコピペせずに各物件へ実質時間と幅（±分）が直接出ます。</p>
           </div>
           <div class="card" style="border-color:#e4e4e7;">
-            <h3>坂道・信号・駅構内</h3>
+            <h2>坂道・信号・駅構内</h2>
             <p>国土地理院の標高APIとOpenStreetMapから、行き帰りの坂道や信号・踏切の傾向を足し込みます。</p>
           </div>
           <div class="card" style="border-color:#e4e4e7;">
-            <h3>正直な「幅」で出す</h3>
+            <h2>正直な「幅」で出す</h2>
             <p>番地が非公開（町丁目止まり）の物件はドア位置が分からないため、断定せず想定レンジで表示します。</p>
           </div>
         </div>
@@ -365,18 +372,36 @@
 
       <section id="install" class="section">
         <div class="steps">
-          <h2 style="margin:0 0 8px;font-size:18px;">使い方（3ステップ）</h2>
+          <h2 style="margin:0 0 8px;font-size:18px;">使い方と対応ポータル（3ステップ）</h2>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
+            現在の対応ポータル：<strong>SUUMO 賃貸（一覧ページ・詳細ページ）</strong>。拡張機能はブラウザ内のみで動作し、外部サーバーへの物件データ送信は行いません。
+          </p>
           <ol>
             <li>Chrome Web Store から「Door-to-Door 賃貸ナビ」を追加します（公開前でも開発者モードで読み込み可能）。</li>
             <li>普段通り SUUMO の賃貸一覧ページを開くと、各物件に実質ドアトゥドア時間が自動表示されます。</li>
             <li>右下の操作バーから「自宅出るまで」「館内EV」「駅構内モード」や「ストック比較」→「AI判定用にコピー」を使って、<strong>今の住み方と比べて本当に引っ越すべきか</strong>を整理できます。</li>
           </ol>
+          <figure style="margin:14px 0 0;">
+            <a href="extension.html" style="display:block;">
+              <img
+                src="assets/store-screenshot-1-list.png"
+                alt="SUUMO賃貸一覧ページに実質ドアトゥドア時間と内訳バッジを表示している画面例（ダミーデータ）"
+                width="1280"
+                height="800"
+                loading="lazy"
+                style="width:100%;height:auto;border:1px solid var(--border);border-radius:8px;display:block;"
+              />
+            </a>
+            <figcaption style="margin-top:6px;font-size:12px;color:var(--muted);">
+              実画面イメージ（ダミーデータ）。ストック比較の画面や導入手順は <a href="extension.html" style="color:var(--primary);">Chrome拡張機能の案内ページ</a> にまとめています。
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="guide" class="section">
         <div class="card">
-          <h3>引越し前にチェックしたい3つの固定費・実態</h3>
+          <h2>引越し前にチェックしたい3つの固定費・実態</h2>
           <p>
             家賃だけでなく、<strong>①実質ドアトゥドア（朝ラッシュの乗換・坂道・館内移動）</strong>、<strong>②管理費・共益費込みの総家賃</strong>、<strong>③引越し費用と光回線・電力/ガスの切替コスト</strong>まで並べてみると、「無理に引っ越さない方が得」なケースもはっきり分かります。
           </p>
@@ -414,7 +439,7 @@
 
       <section id="hubs" class="section">
         <div class="card">
-          <h3>主要勤務地別の実質ドアトゥドア時間（上位25駅）</h3>
+          <h2>主要勤務地別の実質ドアトゥドア時間（上位25駅）</h2>
           <p style="margin-bottom:10px;">
             よく検索される主要駅について、東京23区＋近郊（計535駅・52路線）から実質時間の短い駅をまとめています。
           </p>
@@ -460,22 +485,6 @@
       </section>
     </main>
 
-    <aside class="d2d-side-ad d2d-side-ad-left" aria-label="PR広告">
-      <div class="d2d-side-ad-card">
-        <span class="d2d-side-ad-label">PR</span>
-        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+4T95TE+20EY+BYT9D" rel="nofollow">
-<img border="0" width="160" height="600" alt="" src="https://www24.a8.net/svt/bgt?aid=261227865291&wid=001&eno=01&mid=s00000009385002010000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BJ0PL+4T95TE+20EY+BYT9D" alt=""></div>
-      </div>
-    </aside>
-    <aside class="d2d-side-ad d2d-side-ad-right" aria-label="PR広告">
-      <div class="d2d-side-ad-card">
-        <span class="d2d-side-ad-label">PR</span>
-        <div><a href="https://px.a8.net/svt/ejp?a8mat=4BJ0PL+4UG10Y+2E90+67JU9" rel="nofollow">
-<img border="0" width="160" height="600" alt="" src="https://www20.a8.net/svt/bgt?aid=261227865293&wid=001&eno=01&mid=s00000011178001043000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ0PL+4UG10Y+2E90+67JU9" alt=""></div>
-      </div>
-    </aside>
     <footer>
       <div class="wrap">
         <a href="privacy.html">プライバシーポリシー</a> |
